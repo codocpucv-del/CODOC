@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T21:53:00-03:00",
+  "title": "Design System: CODOC · ILCL · PUCV",
+  "extensions": {
+    "colorMeta": {
+      "navy": {
+        "role": "primary",
+        "displayName": "Azul Rectoría",
+        "canonical": "#0A2647",
+        "tonalRamp": ["#051324", "#0A2647", "#123A6B", "#1E528F", "#3B72B2", "#739FD0", "#B5CEEA", "#E8EFF7"]
+      },
+      "navy-deep": {
+        "role": "primary",
+        "displayName": "Marino Nocturno",
+        "canonical": "#071A33",
+        "tonalRamp": ["#030C18", "#071A33", "#0E2B50", "#194070", "#315D93", "#6489B6", "#A9C0DC", "#E4ECF5"]
+      },
+      "ilcl": {
+        "role": "primary",
+        "displayName": "Azul ILCL",
+        "canonical": "#006EB6",
+        "tonalRamp": ["#002845", "#004675", "#006EB6", "#1686CF", "#3FA0E0", "#78BDEC", "#B7DDF6", "#F1F6FB"]
+      },
+      "codoc-teal": {
+        "role": "secondary",
+        "displayName": "Teal de Corpus",
+        "canonical": "#0B6079",
+        "tonalRamp": ["#042530", "#074152", "#0B6079", "#0E7896", "#2795B3", "#62B6CD", "#A7D9E6", "#E6F4F6"]
+      },
+      "codoc-teal-hover": {
+        "role": "secondary",
+        "displayName": "Teal Intenso",
+        "canonical": "#0E7896",
+        "tonalRamp": ["#052A36", "#094A5E", "#0E7896", "#1892B3", "#3CACCA", "#74C7DD", "#B3E3EF", "#EAF7FA"]
+      },
+      "codoc-green": {
+        "role": "secondary",
+        "displayName": "Verde Validación",
+        "canonical": "#3A9D58",
+        "tonalRamp": ["#0F351B", "#166534", "#278143", "#3A9D58", "#57B574", "#84CB9A", "#B7E3C4", "#DCFCE7"]
+      },
+      "crimson": {
+        "role": "secondary",
+        "displayName": "Carmesí Rúbrica",
+        "canonical": "#A81916",
+        "tonalRamp": ["#3B0706", "#690E0C", "#991B1B", "#A81916", "#C93734", "#E06D6A", "#F2B1AF", "#FEF2F2"]
+      },
+      "pucv-blue": {
+        "role": "tertiary",
+        "displayName": "Azul Heráldico PUCV",
+        "canonical": "#1F5B8E",
+        "tonalRamp": ["#0B2237", "#143D60", "#1F5B8E", "#2E73AD", "#4E8FC4", "#81B2DA", "#B9D5EC", "#ECF3F9"]
+      },
+      "pucv-burgundy": {
+        "role": "tertiary",
+        "displayName": "Burdeo Heráldico PUCV",
+        "canonical": "#A84644",
+        "tonalRamp": ["#3A1615", "#682927", "#8A3735", "#A84644", "#C16462", "#D68F8E", "#E9BFBE", "#F9ECEC"]
+      },
+      "pucv-gold": {
+        "role": "tertiary",
+        "displayName": "Dorado Heráldico PUCV",
+        "canonical": "#B4926B",
+        "tonalRamp": ["#3B2D1E", "#634C34", "#8C6D4D", "#B4926B", "#C6AA89", "#D7C2A9", "#E9DCCC", "#F8F3ED"]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Lienzo Blanco",
+        "canonical": "#FFFFFF",
+        "tonalRamp": ["#17202E", "#334155", "#64748B", "#94A3B8", "#CBD5E1", "#E2E8F0", "#F8FAFC", "#FFFFFF"]
+      },
+      "porcelain": {
+        "role": "neutral",
+        "displayName": "Porcelana Editorial",
+        "canonical": "#F5F4EF",
+        "tonalRamp": ["#2A2924", "#4D4B43", "#737065", "#9B988C", "#C2BFB4", "#DEDCD3", "#F5F4EF", "#FCFBF9"]
+      },
+      "surface-subtle": {
+        "role": "neutral",
+        "displayName": "Papel Técnico",
+        "canonical": "#FAFBFD",
+        "tonalRamp": ["#1E2633", "#3B4659", "#606E85", "#8B98AD", "#B8C2D1", "#DCE3EC", "#F1F5F9", "#FAFBFD"]
+      },
+      "hover-wash": {
+        "role": "neutral",
+        "displayName": "Aguada Cobalto",
+        "canonical": "#F1F6FB",
+        "tonalRamp": ["#13293D", "#244B6E", "#3B6F9E", "#6294C0", "#93B9DA", "#C2DAEE", "#E3EEF8", "#F1F6FB"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta Principal",
+        "canonical": "#17202E",
+        "tonalRamp": ["#0B1018", "#17202E", "#2A3649", "#435168", "#64748B", "#94A3B8", "#CBD5E1", "#F1F5F9"]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Tinta Secundaria",
+        "canonical": "#4B5768",
+        "tonalRamp": ["#171C24", "#2D3542", "#4B5768", "#667387", "#8793A6", "#AEB7C6", "#D5DBE3", "#F3F5F8"]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Filete Editorial",
+        "canonical": "#E0E3E8",
+        "tonalRamp": ["#23272F", "#424854", "#666E7D", "#8E96A4", "#B6BCC7", "#D0D5DD", "#E0E3E8", "#F4F6F8"]
+      },
+      "field-border": {
+        "role": "neutral",
+        "displayName": "Borde de Campo",
+        "canonical": "#8A96A8",
+        "tonalRamp": ["#1E293B", "#334155", "#475569", "#64748B", "#8A96A8", "#CBD5E1", "#E2E8F0", "#F8FAFC"]
+      },
+      "tint-navy": {
+        "role": "neutral",
+        "displayName": "Tinte Rectoría",
+        "canonical": "#E8EFF7",
+        "tonalRamp": ["#0A2647", "#1C4370", "#386598", "#5E8BBD", "#8BB0D8", "#B7D0EC", "#D5E4F4", "#E8EFF7"]
+      },
+      "tint-teal": {
+        "role": "neutral",
+        "displayName": "Tinte Corpus",
+        "canonical": "#E6F4F6",
+        "tonalRamp": ["#0B6079", "#1B7791", "#3A93AC", "#64B0C5", "#93CBD9", "#BCE1EA", "#D5EEF3", "#E6F4F6"]
+      },
+      "tint-green": {
+        "role": "neutral",
+        "displayName": "Tinte Semántico Verde",
+        "canonical": "#DCFCE7",
+        "tonalRamp": ["#14532D", "#166534", "#15803D", "#22C55E", "#4ADE80", "#86EFAC", "#BBF7D0", "#DCFCE7"]
+      },
+      "tint-crimson": {
+        "role": "neutral",
+        "displayName": "Tinte Semántico Carmesí",
+        "canonical": "#FEF2F2",
+        "tonalRamp": ["#7F1D1D", "#991B1B", "#B91C1C", "#EF4444", "#F87171", "#FCA5A5", "#FECACA", "#FEF2F2"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display Cinético",
+        "purpose": "Titulares monumentales de dos líneas vinculados al scroll en portada."
+      },
+      "headline": {
+        "displayName": "Headline Editorial (H1)",
+        "purpose": "Titular principal de portada y encabezados maestros de cada página."
+      },
+      "title": {
+        "displayName": "Título de Sección (H2)",
+        "purpose": "Apertura de bandas editoriales con acción secundaria alineada."
+      },
+      "body": {
+        "displayName": "Cuerpo Académico",
+        "purpose": "Prosa de lectura sostenida con medida máxima de 66ch a 74ch."
+      },
+      "label": {
+        "displayName": "Rótulo / Rúbrica",
+        "purpose": "Etiquetas en mayúsculas para categorías, columnas KWIC y filtros."
+      },
+      "mono": {
+        "displayName": "Evidencia Lingüística (Mono)",
+        "purpose": "Concordancias KWIC, chips de unidades, métricas tabulares y códigos."
+      }
+    },
+    "shadows": [
+      {
+        "name": "masthead-scroll",
+        "value": "0 10px 28px rgba(10, 38, 71, 0.08)",
+        "purpose": "Elevación sutil del encabezado sticky tras superar 14px de scroll."
+      },
+      {
+        "name": "kwic-container",
+        "value": "0 8px 28px rgba(10, 38, 71, 0.06)",
+        "purpose": "Profundidad ambiental mínima para el contenedor maestro del laboratorio KWIC."
+      },
+      {
+        "name": "stage-resting",
+        "value": "0 12px 32px rgba(10, 38, 71, 0.07)",
+        "purpose": "Sombra base contenida de la lámina fotográfica arquitectónica Hero."
+      },
+      {
+        "name": "stage-hover",
+        "value": "0 18px 42px rgba(10, 38, 71, 0.11)",
+        "purpose": "Sombra suave en hover de la lámina arquitectónica con paralaje óptico interno."
+      },
+      {
+        "name": "card-hover",
+        "value": "0 14px 30px rgba(10, 38, 71, 0.10)",
+        "purpose": "Elevación al pasar el cursor sobre tarjetas de Equipo y Noticias."
+      },
+      {
+        "name": "cta-ilcl-glow",
+        "value": "0 10px 24px rgba(0, 110, 182, 0.28)",
+        "purpose": "Resplandor teñido bajo botones primarios en estado hover."
+      },
+      {
+        "name": "cta-teal-glow",
+        "value": "0 10px 26px rgba(11, 96, 121, 0.34)",
+        "purpose": "Resplandor teñido bajo CTAs científicos Teal de Corpus en estado hover."
+      },
+      {
+        "name": "focus-ring-ilcl",
+        "value": "0 0 0 3px rgba(0, 110, 182, 0.12)",
+        "purpose": "Halo accesible de foco en inputs y selectores editoriales."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-editorial",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Curva firma de desaceleración editorial para el 85% de revelados, botones y tarjetas."
+      },
+      {
+        "name": "ease-snappy",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Respuesta rápida para cambios de fila en el inspector KWIC y micro-feedback."
+      },
+      {
+        "name": "dur-fast",
+        "value": "160ms",
+        "purpose": "Transición de foco en campos, color de enlaces y hover inmediato."
+      },
+      {
+        "name": "dur-mid",
+        "value": "280ms",
+        "purpose": "Elevación táctil de botones, tarjetas y apertura de cajón móvil."
+      },
+      {
+        "name": "dur-slow",
+        "value": "540ms",
+        "purpose": "Revelado por scroll (Reveal y StaggerGrid) y barrido especular de botones (600ms)."
+      },
+      {
+        "name": "spring-nav-underline",
+        "value": "spring(stiffness: 380, damping: 32)",
+        "purpose": "Deslizamiento compartido layoutId del subrayado carmesí en la navegación."
+      },
+      {
+        "name": "spring-segmented-pill",
+        "value": "spring(stiffness: 420, damping: 32)",
+        "purpose": "Conmutador elástico entre ejemplos/antiejemplos KWIC y filtros de publicaciones."
+      },
+      {
+        "name": "spring-kinetic-scroll",
+        "value": "spring(stiffness: 120, damping: 26)",
+        "purpose": "Amortiguación del scroll-scrubbing en titulares monumentales y cinta heráldica 3D."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
+      { "name": "container-max", "value": "1460px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Institutional Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Botón primario institucional en Azul Rectoría con barrido especular y transición a Azul ILCL.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Ver proyectos Fondecyt <svg class=\"ds-arrow\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; font-family: 'Roboto', system-ui, sans-serif; font-size: 0.92rem; font-weight: 600; color: #FFFFFF; background: var(--navy, #0A2647); border: 1px solid transparent; border-radius: 3px; cursor: pointer; transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease, box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 18%, rgba(255,255,255,0.26) 48%, transparent 78%); transform: translateX(-135%); transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none; } .ds-btn-primary:hover { background: var(--ilcl, #006EB6); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 110, 182, 0.28); } .ds-btn-primary:hover::after { transform: translateX(135%); } .ds-btn-primary .ds-arrow { transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-primary:hover .ds-arrow { transform: translateX(5px); } .ds-btn-primary:active { transform: translateY(0) scale(0.97); } .ds-btn-primary:focus-visible { outline: 2px solid var(--ilcl, #006EB6); outline-offset: 2px; }"
+    },
+    {
+      "name": "Corpus Teal CTA Button",
+      "kind": "button",
+      "refersTo": "button-teal",
+      "description": "CTA principal del laboratorio lingüístico para explorar el corpus KWIC y descargar concordancias CSV.",
+      "html": "<button class=\"ds-btn-teal\" type=\"button\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"/><path d=\"M3 12A9 3 0 0 0 21 12\"/></svg> Explorar Corpus y KWIC <svg class=\"ds-arrow\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-teal { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; font-family: 'Roboto', system-ui, sans-serif; font-size: 0.92rem; font-weight: 600; color: #FFFFFF; background: var(--codoc-teal, #0B6079); border: 1px solid transparent; border-radius: 3px; cursor: pointer; transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease, box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-teal::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 18%, rgba(255,255,255,0.26) 48%, transparent 78%); transform: translateX(-135%); transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1); pointer-events: none; } .ds-btn-teal:hover { background: #0E7896; transform: translateY(-2px); box-shadow: 0 10px 26px rgba(11, 96, 121, 0.34); } .ds-btn-teal:hover::after { transform: translateX(135%); } .ds-btn-teal .ds-arrow { transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-teal:hover .ds-arrow { transform: translateX(5px); } .ds-btn-teal:active { transform: translateY(0) scale(0.97); } .ds-btn-teal:focus-visible { outline: 2px solid var(--ilcl, #006EB6); outline-offset: 2px; }"
+    },
+    {
+      "name": "Editorial Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Acción secundaria de alto contraste con borde 1px en Azul Rectoría e inversión limpia al pasar el cursor.",
+      "html": "<button class=\"ds-btn-outline\" type=\"button\">Publicaciones y Tesis (28)</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; font-family: 'Roboto', system-ui, sans-serif; font-size: 0.92rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--navy, #0A2647); background: #FFFFFF; border: 1px solid var(--navy, #0A2647); border-radius: 3px; cursor: pointer; transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease, color 200ms ease, box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-outline:hover { background: var(--navy, #0A2647); color: #FFFFFF; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(10, 38, 71, 0.18); } .ds-btn-outline:active { transform: scale(0.97); } .ds-btn-outline:focus-visible { outline: 2px solid var(--ilcl, #006EB6); outline-offset: 2px; }"
+    },
+    {
+      "name": "Editorial Search Input",
+      "kind": "input",
+      "refersTo": "input-editorial",
+      "description": "Campo de búsqueda con lupa integrada, radio angular de 3px y halo de foco en Azul ILCL.",
+      "html": "<div class=\"ds-field-wrap\"><svg class=\"ds-field-icon\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input class=\"ds-field\" type=\"text\" placeholder=\"Buscar unidad de interés o contexto...\" /></div>",
+      "css": ".ds-field-wrap { position: relative; display: inline-flex; align-items: center; width: 290px; } .ds-field-icon { position: absolute; left: 11px; color: var(--ink-soft, #4B5768); pointer-events: none; } .ds-field { width: 100%; font-family: 'Roboto', system-ui, sans-serif; font-size: 0.9rem; color: var(--ink, #17202E); background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 3px; padding: 9px 12px 9px 34px; caret-color: var(--ilcl, #006EB6); transition: border-color 160ms ease, box-shadow 160ms ease; } .ds-field:hover { border-color: #94A3B8; } .ds-field:focus, .ds-field:focus-visible { outline: none; border-color: var(--ilcl, #006EB6); box-shadow: 0 0 0 3px rgba(0, 110, 182, 0.12); }"
+    },
+    {
+      "name": "Editorial Masthead Nav Links",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Ítems de navegación con lavado cobalto suave en hover y rúbrica inferior Carmesí de 2px en ruta activa.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Muestra navegación\"><a class=\"ds-nav-link ds-active\" href=\"#inicio\">Inicio</a><a class=\"ds-nav-link\" href=\"#corpus\">Corpus y KWIC</a><a class=\"ds-nav-link\" href=\"#publicaciones\">Publicaciones</a></nav>",
+      "css": ".ds-nav { display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; background: #FFFFFF; border: 1px solid var(--line, #E0E3E8); border-radius: 4px; } .ds-nav-link { position: relative; padding: 8px 10px; font-family: 'Roboto', system-ui, sans-serif; font-size: 0.9rem; font-weight: 500; color: var(--ink, #17202E); text-decoration: none; border-radius: 3px; transition: color 150ms ease, background-color 150ms ease; } .ds-nav-link:hover { color: var(--ilcl, #006EB6); background: #F1F6FB; } .ds-nav-link.ds-active { color: var(--navy, #0A2647); font-weight: 700; } .ds-nav-link.ds-active::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: 2px; height: 2px; background: var(--crimson, #A81916); } .ds-nav-link:focus-visible { outline: 2px solid var(--ilcl, #006EB6); outline-offset: 2px; }"
+    },
+    {
+      "name": "KWIC Linguistic Unit Chips",
+      "kind": "chip",
+      "refersTo": "chip-unit",
+      "description": "Etiquetas monoespaciadas que distinguen unidad en reposo, ejemplo activo en Teal y antiejemplo en Carmesí.",
+      "html": "<div class=\"ds-chip-row\"><button type=\"button\" class=\"ds-chip\">o sea</button><button type=\"button\" class=\"ds-chip ds-chip-active\">en plan</button><span class=\"ds-chip ds-chip-anti\">*en plan</span></div>",
+      "css": ".ds-chip-row { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; } .ds-chip { font-family: 'IBM Plex Mono', Consolas, monospace; font-size: 0.78rem; font-weight: 500; padding: 4px 10px; border-radius: 2px; border: 1px solid var(--line, #E0E3E8); background: #FFFFFF; color: var(--navy, #0A2647); cursor: pointer; transition: border-color 150ms ease, transform 150ms ease, background-color 150ms ease; } .ds-chip:hover { border-color: var(--codoc-teal, #0B6079); transform: translateY(-1px); } .ds-chip-active { background: var(--codoc-teal, #0B6079); border-color: var(--codoc-teal, #0B6079); color: #FFFFFF; font-weight: 600; } .ds-chip-anti { background: var(--crimson, #A81916); border-color: var(--crimson, #A81916); color: #FFFFFF; font-weight: 600; cursor: default; } .ds-chip:focus-visible { outline: 2px solid var(--ilcl, #006EB6); outline-offset: 2px; }"
+    },
+    {
+      "name": "Research Line Editorial Cell",
+      "kind": "card",
+      "refersTo": "card-editorial",
+      "description": "Celda de línea de investigación con filete superior animado en Teal de Corpus y lavado Porcelana al interactuar.",
+      "html": "<article class=\"ds-line-card\"><span class=\"ds-line-tag\">Macrosintaxis</span><h3 class=\"ds-line-title\">Operadores y conectores discursivos en entornos digitales</h3><p class=\"ds-line-desc\">Análisis empírico de unidades pragmáticas y su posición periférica en interacciones reales.</p><span class=\"ds-line-link\">Explorar ejemplos y antiejemplos →</span></article>",
+      "css": ".ds-line-card { position: relative; max-width: 420px; padding: 28px; background: #FFFFFF; border: 1px solid var(--line, #E0E3E8); border-top: 2px solid var(--navy, #0A2647); overflow: hidden; font-family: 'Roboto', system-ui, sans-serif; transition: background-color 280ms ease; } .ds-line-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--codoc-teal, #0B6079); transform: scaleX(0); transform-origin: left; transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-line-card:hover { background: #F5F4EF; } .ds-line-card:hover::before { transform: scaleX(1); } .ds-line-tag { display: inline-block; padding: 2px 10px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; background: #E8EFF7; color: var(--navy, #0A2647); border-radius: 2px; margin-bottom: 12px; } .ds-line-title { margin: 0 0 10px; font-size: 1.2rem; font-weight: 700; line-height: 1.3; color: var(--navy, #0A2647); transition: color 200ms ease; } .ds-line-card:hover .ds-line-title { color: var(--ilcl, #006EB6); } .ds-line-desc { margin: 0 0 16px; font-size: 0.94rem; line-height: 1.58; color: var(--ink-soft, #4B5768); } .ds-line-link { font-size: 0.86rem; font-weight: 600; color: var(--codoc-teal, #0B6079); }"
+    },
+    {
+      "name": "KWIC Concordance Table Row",
+      "kind": "custom",
+      "refersTo": "chip-unit-active",
+      "description": "Fila interactiva del laboratorio KWIC con contexto bilateral monoespaciado y unidad central resaltada.",
+      "html": "<div class=\"ds-kwic-sample\"><div class=\"ds-kwic-row\"><span class=\"ds-kwic-left\">...no sabía qué responderle,</span><span class=\"ds-kwic-unit\">o sea</span><span class=\"ds-kwic-right\">igual fue súper incómodo en el chat</span><span class=\"ds-kwic-src\">YouTube · Comentario</span></div><div class=\"ds-kwic-row ds-kwic-selected\"><span class=\"ds-kwic-left\">...llegamos temprano al campus</span><span class=\"ds-kwic-unit ds-kwic-anti\">*en plan</span><span class=\"ds-kwic-right\">de trabajo colaborativo semestral</span><span class=\"ds-kwic-src\">Instagram · Post</span></div></div>",
+      "css": ".ds-kwic-sample { border: 1px solid var(--line, #E0E3E8); border-radius: 4px; overflow: hidden; background: #FFFFFF; font-family: 'IBM Plex Mono', Consolas, monospace; font-size: 0.8rem; } .ds-kwic-row { display: grid; grid-template-columns: 1.1fr auto 1.2fr auto; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line, #E0E3E8); cursor: pointer; transition: background-color 150ms ease; } .ds-kwic-row:last-child { border-bottom: none; } .ds-kwic-row:hover { background: #F1F6FB; } .ds-kwic-row.ds-kwic-selected { background: #E6F4F6; } .ds-kwic-left { text-align: right; color: var(--ink-soft, #4B5768); } .ds-kwic-unit { padding: 2px 10px; border-radius: 2px; background: var(--codoc-teal, #0B6079); color: #FFFFFF; font-weight: 600; white-space: nowrap; } .ds-kwic-unit.ds-kwic-anti { background: var(--crimson, #A81916); } .ds-kwic-right { color: var(--ink, #17202E); } .ds-kwic-src { font-family: 'Roboto', system-ui, sans-serif; font-size: 0.74rem; color: var(--ink-soft, #4B5768); white-space: nowrap; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El Ateneo Lingüístico Digital",
+    "overview": "El sistema visual de CODOC articula la autoridad editorial de una monografía universitaria de la Pontificia Universidad Católica de Valparaíso con la precisión táctil de un instrumento vivo de lingüística de corpus. Las vistas respiran mediante franjas alternadas de lienzo blanco puro y porcelana cálida separadas por filetes arquitectónicos de un píxel, permitiendo que tanto estudiantes secundarios y universitarios como evaluadores académicos lean con claridad sin fatiga visual.\n\nLa estética es deliberadamente nítida, angular y táctil. Rechaza por completo los clichés de plantillas SaaS generadas por IA: quedan prohibidas las tarjetas tipo burbuja con radios inflados, los fondos oscuros neón, las mallas de gradientes decorativos sin anclaje semántico y las sombras grises borrosas en reposo. El movimiento existe para orientar la lectura y dramatizar la evidencia empírica —desde el subrayado elástico de navegación y el revelado óptico del Campus Sausalito hasta el escenario 3D vinculado al scroll que despliega el laboratorio KWIC sobre una cinta heráldica de la PUCV— siempre bajo la curva firma cubic-bezier(0.22, 1, 0.36, 1) y con respeto estricto a prefers-reduced-motion.",
+    "keyCharacteristics": [
+      "Alternancia Editorial Blanco / Porcelana: Ritmo vertical gobernado por superficies nítidas separadas por filetes estructurales de 1px en lugar de cajas flotantes aisladas.",
+      "Geometría Angular de Precisión (2px–4px): Esquinas rectas suavizadas mínimamente para evocar pliegos impresos y fichas lexicográficas, reservando la geometría circular exclusivamente a controles orbitales de carrusel y retorno superior.",
+      "Semántica Lingüística Bicolor: Distinción inmediata entre unidades discursivas válidas en Teal de Corpus y usos no discursivos o antiejemplos (*unidad) en Carmesí Rúbrica.",
+      "Doble Registro Tipográfico Oficial: Roboto como voz institucional exigida por la norma gráfica PUCV, emparejada con IBM Plex Mono y cifras tabulares para concordancias KWIC, códigos Fondecyt y metadatos técnicos.",
+      "Coreografía Óptica Calibrada: Micro-interacciones con barrido especular diagonal, desplazamiento direccional de flechas (+5px) y narrativa cinética de scroll inspirada en dirección editorial contemporánea sin sacrificar legibilidad."
+    ],
+    "rules": [
+      {
+        "name": "The Rubric Restraint Rule",
+        "body": "Carmesí Rúbrica (colors.crimson) jamás se utiliza como fondo de secciones grandes ni en botones genéricos: su aparición está restringida a trazos de rúbrica (2px–3px) y a la marcación científica de antiejemplos (*unidad).",
+        "section": "colors"
+      },
+      {
+        "name": "The Full-Color Crest Plaque Rule",
+        "body": "Los logotipos institucionales (CODOC, ILCL 50 años y ANID) nunca se re-colorean en monocromo blanco sobre fondos oscuros; sobre el footer Marino Nocturno deben descansar dentro de una placa blanca nítida (colors.canvas) que preserve sus colores oficiales.",
+        "section": "colors"
+      },
+      {
+        "name": "The Heraldic Stage Rule",
+        "body": "El trío heráldico (colors.pucv-blue, colors.pucv-burgundy, colors.pucv-gold) pertenece exclusivamente a las piezas narrativas y divisorias arquitectónicas de marca PUCV, sin mezclarse con los estados semánticos de la tabla KWIC.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono-For-Evidence Rule",
+        "body": "IBM Plex Mono se aplica únicamente a evidencia lingüística, unidades del corpus, contadores tabulares y metadatos técnicos; nunca a párrafos narrativos ni titulares editoriales.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Metrics Rule",
+        "body": "Todo año de publicación, conteo de filtros (Artículo (14)), índice de carrusel (01 / 04) y paginador de concordancias debe activar font-variant-numeric: tabular-nums para evitar saltos horizontales al filtrar en vivo.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-At-Rest Rule",
+        "body": "Las tarjetas de contenido, filas y paneles laterales permanecen planos sobre su filete 1px en reposo; la sombra y la traslación vertical aparecen solo como respuesta física a hover, scroll o foco, con la única excepción del marco fotográfico Hero y el instrumento KWIC.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Navy-Tinted Shadow Rule",
+        "body": "Sobre superficies claras, toda sombra debe teñirse con rgba(10, 38, 71, α) o el color del CTA activo; quedan prohibidas las sombras grises neutras (rgba(0,0,0,α)) sobre lienzo blanco o porcelana.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do alternar secciones entre Lienzo Blanco (#FFFFFF) y Porcelana Editorial (#F5F4EF) separadas por filetes 1px solid #E0E3E8 para sostener el ritmo de lectura académica.",
+      "Do mantener los radios dentro del rango angular 2px–4px en toda la interfaz, reservando 9999px exclusivamente a los mandos circulares del carrusel y al botón flotante Volver arriba.",
+      "Do utilizar IBM Plex Mono con tabular-nums en toda concordancia KWIC, etiqueta de unidad lingüística, contador numérico y año de publicación.",
+      "Do codificar siempre los ejemplos discursivos válidos con Teal de Corpus (#0B6079) y los antiejemplos precedidos por asterisco (*unidad) con Carmesí Rúbrica (#A81916).",
+      "Do aplicar la curva firma cubic-bezier(0.22, 1, 0.36, 1) en revelados y transiciones editoriales, garantizando un camino limpio sin desplazamientos ni trampas de scroll cuando prefers-reduced-motion: reduce está activo."
+    ],
+    "donts": [
+      "Don't introducir tarjetas con esquinas muy redondeadas (12px–24px), fondos oscuros tipo dashboard SaaS, ni gradientes decorativos ajenos a la barra de lectura de 3px o a la cinta heráldica PUCV.",
+      "Don't mostrar enlaces a /admin, correos electrónicos en texto plano ni duplicar el escudo PUCV en el encabezado superior o el pie de página público.",
+      "Don't colocar los logotipos oficiales de CODOC, ILCL 50 años o ANID en versión monocroma invertida; deben conservar sus colores originales sobre superficie blanca.",
+      "Don't usar sombras negras o grises neutras sobre superficies claras ni elevar tarjetas con sombra pesada cuando están en reposo.",
+      "Don't emplear IBM Plex Mono en titulares o párrafos de lectura corrida, ni sustituir Roboto como familia tipográfica institucional del sitio."
+    ]
+  }
+}

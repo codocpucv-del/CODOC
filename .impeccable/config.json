@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "roboto",
+        "createdAt": "2026-12-14T20:39:09.039Z",
+        "reason": "user confirmed: PUCV official brand typography requested in meeting notes"
+      }
+    ]
+  }
+}

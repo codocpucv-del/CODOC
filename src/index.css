@@ -1,0 +1,357 @@
+@import "tailwindcss";
+
+:root {
+  /* Institucional & Marca CODOC */
+  --navy: #0A2647;
+  --navy-deep: #071A33;
+  --ilcl: #006EB6;
+  --codoc-teal: #0B6079;
+  --codoc-green: #3A9D58;
+  --crimson: #A81916;
+
+  /* Paleta heráldica oficial del Escudo PUCV (Escudo_PUCV-2016_color) */
+  --pucv-blue: #1F5B8E;
+  --pucv-burgundy: #A84644;
+  --pucv-gold: #B4926B;
+
+  /* Superficies y Tintas */
+  --canvas: #FFFFFF;
+  --porcelain: #F5F4EF;
+  --surface-subtle: #FAFBFD;
+  --ink: #17202E;
+  --ink-soft: #4B5768;
+  --line: #E0E3E8;
+  --line-strong: #17202E;
+  --field-stroke: #8A96A8;
+
+  /* Estados Semánticos */
+  --tint-navy: #E8EFF7;
+  --tint-teal: #E6F4F6;
+  --tint-green: #DCFCE7;
+  --tint-green-ink: #166534;
+  --tint-crimson: #FEF2F2;
+  --tint-crimson-ink: #991B1B;
+
+  /* Curvas y Duraciones */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-mid: 260ms;
+  --dur-slow: 420ms;
+  --max-w: 1460px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Roboto', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background-color: var(--canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    line-height: 1.62;
+    background-color: var(--canvas);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--tint-teal);
+    color: var(--navy);
+  }
+
+  input, textarea, select {
+    caret-color: var(--ilcl);
+  }
+
+  a, button, input, select, textarea {
+    touch-action: manipulation;
+  }
+
+  :target, [id], h1, h2, h3, a, button, input, select, textarea {
+    scroll-margin-top: 96px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ilcl);
+    outline-offset: 2px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Roboto', system-ui, sans-serif;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p, dd {
+    text-wrap: pretty;
+  }
+}
+
+.font-mono-tech {
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Skip link accesible */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  background: var(--navy);
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 3px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  z-index: 200;
+  transition: top var(--dur-fast) ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+@layer components {
+  .codoc-container {
+    width: 100%;
+    max-width: var(--max-w);
+    margin-inline: auto;
+    padding-inline: clamp(20px, 3vw, 44px);
+  }
+
+  /* Botones editoriales con micro-animaciones táctiles, brillo diagonal y desplazamiento de flecha */
+  .btn-editorial {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 20px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border-radius: 3px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition:
+      transform 180ms var(--ease-editorial),
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease,
+      box-shadow 220ms var(--ease-editorial);
+  }
+
+  .btn-editorial::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 18%,
+      rgba(255, 255, 255, 0.24) 48%,
+      transparent 78%
+    );
+    transform: translateX(-135%);
+    transition: transform 420ms var(--ease-editorial);
+    pointer-events: none;
+  }
+
+  .btn-editorial:hover::after {
+    transform: translateX(135%);
+  }
+
+  .btn-editorial svg {
+    transition: transform 200ms var(--ease-editorial);
+  }
+
+  .btn-editorial:hover svg.arrow-nudge {
+    transform: translateX(5px);
+  }
+
+  .btn-editorial:active {
+    transform: translateY(0) scale(0.97);
+  }
+
+  .btn-editorial-primary {
+    background-color: var(--navy);
+    color: #ffffff;
+  }
+
+  .btn-editorial-primary:hover {
+    background-color: var(--ilcl);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 110, 182, 0.28);
+  }
+
+  .btn-editorial-teal {
+    background-color: var(--codoc-teal);
+    color: #ffffff;
+  }
+
+  .btn-editorial-teal:hover {
+    background-color: #0E7896;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(11, 96, 121, 0.34);
+  }
+
+  .btn-editorial-white {
+    background-color: #ffffff;
+    color: var(--navy);
+    border-color: rgba(255, 255, 255, 0.9);
+  }
+
+  .btn-editorial-white:hover {
+    background-color: #F1F6FB;
+    color: var(--navy);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(10, 38, 71, 0.24);
+  }
+
+  .btn-editorial-glass {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.42);
+    backdrop-filter: blur(8px);
+  }
+
+  .btn-editorial-glass:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+    border-color: #ffffff;
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  .btn-editorial-outline {
+    background-color: #ffffff;
+    color: var(--navy);
+    border-color: var(--navy);
+  }
+
+  .btn-editorial-outline:hover {
+    background-color: var(--navy);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(10, 38, 71, 0.18);
+  }
+
+  .btn-editorial-subtle {
+    background-color: var(--porcelain);
+    color: var(--navy);
+    border-color: var(--line);
+    padding: 7px 13px;
+    font-size: 0.84rem;
+  }
+
+  .btn-editorial-subtle:hover {
+    border-color: var(--ilcl);
+    color: var(--ilcl);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(10, 38, 71, 0.09);
+  }
+
+  /* Inputs editoriales con contraste WCAG AA (placeholder ≥4.5:1, borde ≥3:1) */
+  .field-editorial {
+    font-family: inherit;
+    font-size: 0.9rem;
+    padding: 9px 12px;
+    border: 1px solid var(--field-stroke);
+    border-radius: 3px;
+    background-color: #ffffff;
+    color: var(--ink);
+    transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+  }
+
+  .field-editorial::placeholder {
+    color: var(--ink-soft);
+    opacity: 1;
+  }
+
+  .field-editorial:focus {
+    outline: 2px solid transparent;
+    border-color: var(--ilcl);
+    box-shadow: 0 0 0 3px rgba(0, 110, 182, 0.16);
+  }
+
+  /* Evita el auto-zoom forzado de iOS Safari al enfocar inputs/selects en celulares */
+  @media (max-width: 767px) {
+    .field-editorial {
+      font-size: 16px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .btn-editorial::after,
+  .btn-editorial:hover,
+  .btn-editorial svg {
+    transform: none !important;
+  }
+}
+
+/* Retícula arquitectónica sutil para la sección del laboratorio KWIC */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(10, 38, 71, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 38, 71, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Ken Burns editorial ultra lento (18s GPU-only) para fotografía arquitectónica */
+@keyframes codoc-ken-burns {
+  0% {
+    transform: scale(1) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.065) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+.codoc-ken-burns {
+  animation: codoc-ken-burns 18s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .codoc-ken-burns {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Scrollbar sutil */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--porcelain);
+}
+::-webkit-scrollbar-thumb {
+  background: #9AA6B8;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--codoc-teal);
+}
