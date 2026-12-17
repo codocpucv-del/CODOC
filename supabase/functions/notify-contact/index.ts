@@ -10,6 +10,8 @@
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 
 const DEFAULT_ALLOWED_ORIGINS = [
+  'https://grupocodoc.com',
+  'https://www.grupocodoc.com',
   'https://codoc.pucv.cl',
   'https://www.codoc.pucv.cl',
   'http://localhost:5173',
