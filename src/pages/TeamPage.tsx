@@ -72,7 +72,7 @@ export const TeamPage: React.FC = () => {
                   whileTap={{ scale: 0.96 }}
                   transition={TAP_TRANSITION}
                   onClick={() => setActiveGroup('all')}
-                  className={`relative px-3.5 py-2 min-h-[36px] text-xs font-semibold rounded-[3px] border transition-colors cursor-pointer tabular-nums ${
+                  className={`relative px-4 py-2 min-h-[36px] text-xs font-semibold rounded-full border transition-colors cursor-pointer tabular-nums ${
                     activeGroup === 'all'
                       ? 'text-white border-[#0A2647]'
                       : 'bg-[#F5F4EF] text-[#17202E] border-[#E0E3E8] hover:border-[#006EB6] hover:text-[#006EB6]'
@@ -82,7 +82,7 @@ export const TeamPage: React.FC = () => {
                     <motion.span
                       layoutId="teamGroupPill"
                       transition={SPRING_PILL}
-                      className="absolute inset-0 bg-[#0A2647] rounded-[2px]"
+                      className="absolute inset-0 bg-[#0A2647] rounded-full"
                     />
                   )}
                   <span className="relative z-10">Todos ({totalActive})</span>
@@ -98,7 +98,7 @@ export const TeamPage: React.FC = () => {
                       whileTap={{ scale: 0.96 }}
                       transition={TAP_TRANSITION}
                       onClick={() => setActiveGroup(meta.id)}
-                      className={`relative px-3.5 py-2 min-h-[36px] text-xs font-semibold rounded-[3px] border transition-colors cursor-pointer tabular-nums ${
+                      className={`relative px-4 py-2 min-h-[36px] text-xs font-semibold rounded-full border transition-colors cursor-pointer tabular-nums ${
                         isSelected
                           ? 'text-white border-[#0A2647]'
                           : 'bg-[#F5F4EF] text-[#17202E] border-[#E0E3E8] hover:border-[#006EB6] hover:text-[#006EB6]'
@@ -108,7 +108,7 @@ export const TeamPage: React.FC = () => {
                         <motion.span
                           layoutId="teamGroupPill"
                           transition={SPRING_PILL}
-                          className="absolute inset-0 bg-[#0A2647] rounded-[2px]"
+                          className="absolute inset-0 bg-[#0A2647] rounded-full"
                         />
                       )}
                       <span className="relative z-10">
@@ -142,7 +142,7 @@ export const TeamPage: React.FC = () => {
                     >
                       {meta.label}
                     </h2>
-                    <span className="font-mono-tech text-xs font-semibold text-[#4B5768] tabular-nums shrink-0">
+                    <span className="text-xs font-bold text-[#4B5768] bg-[#F5F4EF] border border-[#E0E3E8] px-2.5 py-0.5 rounded-full tabular-nums shrink-0">
                       {String(members.length).padStart(2, '0')}
                     </span>
                   </div>
@@ -175,47 +175,50 @@ export const TeamPage: React.FC = () => {
                       >
                         <Link
                           to={`/equipo/${member.slug}`}
-                          className={`group grid grid-cols-[108px_1fr] ${
+                          className={`group grid grid-cols-[112px_1fr] ${
                             isSingle
-                              ? 'sm:grid-cols-[185px_1fr]'
-                              : 'sm:grid-cols-[150px_1fr]'
-                          } bg-white border border-[#E0E3E8] rounded-[4px] overflow-hidden h-full transition-[transform,border-color,box-shadow] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-[#006EB6] hover:shadow-[0_12px_28px_rgba(10,38,71,0.08)]`}
+                              ? 'sm:grid-cols-[196px_1fr]'
+                              : 'sm:grid-cols-[164px_1fr]'
+                          } bg-white border border-[#E0E3E8] rounded-2xl overflow-hidden h-full shadow-[0_2px_12px_rgba(10,38,71,0.04)] transition-[transform,border-color,box-shadow] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-[#006EB6]/60 hover:shadow-[0_14px_30px_rgba(10,38,71,0.09)]`}
                         >
-                          {/* Retrato contenido y proporcionado (horizontal compacto también en móvil) */}
-                          <div className="min-h-[148px] sm:min-h-[205px] bg-[#0A2647] overflow-hidden relative flex items-center justify-center">
-                            {member.photoUrl ? (
-                              <img
-                                src={member.photoUrl}
-                                alt={member.fullName}
-                                loading="lazy"
-                                style={{ objectPosition: member.photoPosition }}
-                                className="w-full h-full object-cover transition-transform duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
-                              />
-                            ) : (
-                              <div className="w-full h-full bg-[#0A2647] relative flex flex-col items-center justify-center p-5">
-                                <div
-                                  aria-hidden="true"
-                                  className="absolute inset-2.5 border border-white/15 rounded-[2px]"
+                          {/* Retrato con marco editorial suavizado (sin bordes rígidos) */}
+                          <div className="p-2.5 sm:p-3 flex">
+                            <div className="w-full min-h-[144px] sm:min-h-[192px] bg-[#0A2647] rounded-xl overflow-hidden relative flex items-center justify-center">
+                              {member.photoUrl ? (
+                                <img
+                                  src={member.photoUrl}
+                                  alt={member.fullName}
+                                  loading="lazy"
+                                  style={{ objectPosition: member.photoPosition }}
+                                  className="w-full h-full object-cover transition-transform duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                                 />
-                                <span className="font-mono-tech text-2xl font-semibold tracking-[0.14em] text-white/95">
-                                  {member.monogram}
-                                </span>
-                                <span className="text-[0.72rem] uppercase tracking-[0.12em] text-[#93C5FD] mt-1.5">
-                                  ILCL · PUCV
-                                </span>
-                              </div>
-                            )}
+                              ) : (
+                                <div className="w-full h-full bg-gradient-to-br from-[#0A2647] to-[#0B6079] relative flex flex-col items-center justify-center p-4">
+                                  <div
+                                    aria-hidden="true"
+                                    className="w-14 h-14 rounded-full bg-white/12 border border-white/25 flex items-center justify-center"
+                                  >
+                                    <span className="text-xl font-bold tracking-[0.06em] text-white">
+                                      {member.monogram}
+                                    </span>
+                                  </div>
+                                  <span className="text-[0.68rem] uppercase tracking-[0.12em] text-[#BAE6FD] mt-2 font-semibold">
+                                    ILCL · PUCV
+                                  </span>
+                                </div>
+                              )}
+                            </div>
                           </div>
 
                           {/* Ficha de datos */}
-                          <div className="p-3.5 sm:p-5 flex flex-col justify-between gap-2.5 sm:gap-3 min-w-0">
+                          <div className="py-3.5 pr-4 pl-1.5 sm:py-5 sm:pr-5 sm:pl-2 flex flex-col justify-between gap-2.5 sm:gap-3 min-w-0">
                             <div>
                               <h3 className="text-base font-bold text-[#0A2647] leading-snug group-hover:text-[#006EB6] transition-colors">
                                 {member.fullName}
                               </h3>
                               <div className="flex flex-wrap items-center gap-2 mt-1.5">
                                 <span
-                                  className={`inline-block px-2 py-0.5 text-[0.72rem] font-semibold rounded-[2px] ${meta.badgeClass}`}
+                                  className={`inline-block px-2.5 py-0.5 text-[0.72rem] font-semibold rounded-full ${meta.badgeClass}`}
                                 >
                                   {member.roleTitle}
                                 </span>
@@ -228,11 +231,11 @@ export const TeamPage: React.FC = () => {
                               </p>
 
                               {member.personalLines.length > 0 && (
-                                <div className="flex flex-wrap gap-1 mt-3">
+                                <div className="flex flex-wrap gap-1.5 mt-3">
                                   {member.personalLines.slice(0, isSingle ? 4 : 3).map((line) => (
                                     <span
                                       key={line}
-                                      className="px-2 py-0.5 text-[0.72rem] bg-[#F5F4EF] border border-[#E0E3E8] text-[#17202E] rounded-[2px]"
+                                      className="px-2.5 py-0.5 text-[0.72rem] bg-[#F5F4EF] border border-[#E0E3E8] text-[#17202E] rounded-full"
                                     >
                                       {line}
                                     </span>

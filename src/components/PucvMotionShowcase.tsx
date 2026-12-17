@@ -167,7 +167,7 @@ export const PucvRibbonExpandStage: React.FC = () => {
           <div className="bg-[#071A33] text-white px-4 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3 border-b border-[#0A2647]">
             <div className="inline-flex items-center gap-2.5">
               <Terminal className="w-3.5 h-3.5 text-[#78BDEC]" aria-hidden="true" />
-              <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.08em] text-white">
+              <span className="text-xs font-bold uppercase tracking-[0.08em] text-white">
                 Laboratorio KWIC · CODOC
               </span>
               <span aria-hidden="true" className="hidden sm:inline-block h-3.5 w-px bg-white/20" />
@@ -175,7 +175,7 @@ export const PucvRibbonExpandStage: React.FC = () => {
                 {stats.codes.map((code) => (
                   <span
                     key={code}
-                    className="font-mono-tech px-2 py-0.5 text-[0.72rem] font-semibold bg-white/10 text-[#E2E8F0] rounded-[2px]"
+                    className="px-2.5 py-0.5 text-[0.72rem] font-semibold bg-white/10 text-[#E2E8F0] rounded-full"
                   >
                     {code}
                   </span>
@@ -183,7 +183,7 @@ export const PucvRibbonExpandStage: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 font-mono-tech text-xs tabular-nums">
+            <div className="flex flex-wrap items-center gap-3 text-xs font-medium tabular-nums">
               <span className="text-[#CBD5E1]">
                 Muestra: <strong className="text-white">{stats.total}</strong>
               </span>

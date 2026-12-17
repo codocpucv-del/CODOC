@@ -1,5 +1,6 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import useEmblaCarousel from 'embla-carousel-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
@@ -36,6 +37,121 @@ function estimateReadingMinutes(text: string): number {
   return Math.max(1, Math.round(words / 210));
 }
 
+interface NewsPhotoCarouselProps {
+  images: string[];
+  title: string;
+  onOpenLightbox: (idx: number, trigger?: HTMLElement | null) => void;
+}
+
+const NewsPhotoCarousel: React.FC<NewsPhotoCarouselProps> = ({
+  images,
+  title,
+  onOpenLightbox,
+}) => {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'center' });
+  const [activeIdx, setActiveIdx] = useState(0);
+
+  const onSelect = useCallback(() => {
+    if (!emblaApi) return;
+    setActiveIdx(emblaApi.selectedScrollSnap());
+  }, [emblaApi]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    onSelect();
+    emblaApi.on('select', onSelect);
+    emblaApi.on('reInit', onSelect);
+    return () => {
+      emblaApi.off('select', onSelect);
+      emblaApi.off('reInit', onSelect);
+    };
+  }, [emblaApi, onSelect]);
+
+  return (
+    <section aria-label={`Galería en carrusel de ${images.length} fotografías`} className="space-y-3">
+      <div className="relative border border-[#E0E3E8] bg-[#F5F4EF] rounded-xl overflow-hidden shadow-[0_6px_22px_rgba(10,38,71,0.05)]">
+        <div ref={emblaRef} className="overflow-hidden cursor-grab active:cursor-grabbing">
+          <div className="flex">
+            {images.map((src, idx) => (
+              <div key={`${src}-${idx}`} className="min-w-0 flex-[0_0_100%] p-3 sm:p-4">
+                <button
+                  type="button"
+                  onClick={(e) => onOpenLightbox(idx, e.currentTarget)}
+                  aria-label={`Ampliar fotografía ${idx + 1} de ${images.length}`}
+                  className="relative group block w-full h-[340px] sm:h-[460px] rounded-lg overflow-hidden bg-white border border-[#E0E3E8]/80 flex items-center justify-center cursor-zoom-in"
+                >
+                  <img
+                    src={src}
+                    alt={`${title} — fotografía ${idx + 1}`}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    draggable={false}
+                    className="max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+                  />
+                  <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold bg-[#0A2647]/85 text-white rounded-md">
+                    <Maximize2 className="w-3 h-3" aria-hidden="true" />
+                    Ampliar
+                  </span>
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Controles anterior / siguiente */}
+        <button
+          type="button"
+          onClick={() => emblaApi?.scrollPrev()}
+          aria-label="Fotografía anterior"
+          className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/95 hover:bg-[#0A2647] text-[#0A2647] hover:text-white border border-[#CBD5E1] shadow-md inline-flex items-center justify-center transition-colors cursor-pointer"
+        >
+          <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          onClick={() => emblaApi?.scrollNext()}
+          aria-label="Fotografía siguiente"
+          className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/95 hover:bg-[#0A2647] text-[#0A2647] hover:text-white border border-[#CBD5E1] shadow-md inline-flex items-center justify-center transition-colors cursor-pointer"
+        >
+          <ChevronRight className="w-5 h-5" aria-hidden="true" />
+        </button>
+
+        {/* Indicador numérico */}
+        <span className="absolute top-5 left-5 px-2.5 py-1 text-xs font-semibold bg-[#0A2647]/85 text-white rounded-full tabular-nums">
+          {activeIdx + 1} / {images.length}
+        </span>
+      </div>
+
+      {/* Tira de miniaturas seleccionables */}
+      <div className="flex items-center gap-2.5 overflow-x-auto pb-1">
+        {images.map((src, idx) => {
+          const selected = idx === activeIdx;
+          return (
+            <button
+              key={`thumb-${src}-${idx}`}
+              type="button"
+              onClick={() => emblaApi?.scrollTo(idx)}
+              aria-label={`Ver fotografía ${idx + 1} de ${images.length}`}
+              aria-current={selected ? 'true' : undefined}
+              className={`relative shrink-0 w-20 h-16 rounded-lg overflow-hidden border-2 transition-all cursor-pointer bg-[#F5F4EF] ${
+                selected
+                  ? 'border-[#0B6079] ring-2 ring-[#0B6079]/20 opacity-100'
+                  : 'border-[#E0E3E8] opacity-70 hover:opacity-100'
+              }`}
+            >
+              <img
+                src={src}
+                alt=""
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+};
+
 export const NewsDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
@@ -46,7 +162,7 @@ export const NewsDetailPage: React.FC = () => {
     rawItem && (rawItem.isPublished !== false || isAdminAuthenticated) ? rawItem : undefined;
 
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
-  const [primaryOrientation, setPrimaryOrientation] = useState<'portrait' | 'landscape' | null>(null);
+  const [pairRatios, setPairRatios] = useState<[number, number]>([0.85, 1.15]);
   const [copiedLink, setCopiedLink] = useState(false);
 
   const dialogRef = useRef<HTMLDivElement | null>(null);
@@ -72,9 +188,8 @@ export const NewsDetailPage: React.FC = () => {
       .slice(0, 4);
   }, [db.news, slug]);
 
-  // Reinicia detección de orientación al cambiar de noticia
   useEffect(() => {
-    setPrimaryOrientation(null);
+    setPairRatios([0.85, 1.15]);
     setLightboxIdx(null);
   }, [slug]);
 
@@ -149,8 +264,8 @@ export const NewsDetailPage: React.FC = () => {
     return (
       <section className="py-16 bg-white border-b border-[#E0E3E8]">
         <div className="codoc-container">
-          <div className="max-w-2xl border border-[#E0E3E8] border-t-[3px] border-t-[#A81916] bg-[#F5F4EF]/65 p-8 rounded-[4px]">
-            <span className="font-mono-tech text-xs font-semibold text-[#A81916] uppercase tracking-[0.08em]">
+          <div className="max-w-2xl border border-[#E0E3E8] border-t-[3px] border-t-[#A81916] bg-[#F5F4EF]/65 p-8 rounded-lg">
+            <span className="text-xs font-bold text-[#A81916] uppercase tracking-[0.08em]">
               Error 404
             </span>
             <h1 className="text-2xl font-bold text-[#0A2647] mt-1 mb-3">Noticia no encontrada</h1>
@@ -177,13 +292,10 @@ export const NewsDetailPage: React.FC = () => {
     .map((p) => p.trim())
     .filter(Boolean);
 
-  const isSinglePortrait = gallery.length === 1 && primaryOrientation === 'portrait';
-  const hasMultiGallery = gallery.length >= 2;
-
   return (
     <>
       <article className="bg-white border-b border-[#E0E3E8]">
-        {/* Banda editorial superior a ancho completo codoc-container */}
+        {/* Banda editorial superior a ancho completo */}
         <header className="bg-[#F5F4EF]/70 border-b border-[#E0E3E8] py-8 lg:py-11">
           <div className="codoc-container">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
@@ -197,7 +309,7 @@ export const NewsDetailPage: React.FC = () => {
                       navigate('/noticias');
                     }
                   }}
-                  className="inline-flex items-center gap-1.5 px-3.5 lg:px-3 py-2 lg:py-1.5 min-h-[40px] lg:min-h-[34px] text-xs font-semibold text-[#0A2647] bg-white border border-[#E0E3E8] rounded-[3px] hover:border-[#006EB6] hover:text-[#006EB6] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 lg:px-3 py-2 lg:py-1.5 min-h-[40px] lg:min-h-[34px] text-xs font-semibold text-[#0A2647] bg-white border border-[#E0E3E8] rounded-md hover:border-[#006EB6] hover:text-[#006EB6] transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                   Volver
@@ -227,7 +339,7 @@ export const NewsDetailPage: React.FC = () => {
             <Reveal immediate>
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="px-2.5 py-1 text-xs font-bold uppercase tracking-[0.07em] rounded-[2px] bg-[#0B6079] text-white">
+                  <span className="px-2.5 py-1 text-xs font-bold uppercase tracking-[0.07em] rounded-md bg-[#0B6079] text-white">
                     {item.category}
                   </span>
                   <time
@@ -252,7 +364,7 @@ export const NewsDetailPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleCopyLink}
-                  className="inline-flex items-center gap-1.5 px-3.5 lg:px-3 py-2 lg:py-1.5 min-h-[40px] lg:min-h-[34px] text-xs font-semibold text-[#0A2647] bg-white border border-[#E0E3E8] rounded-[3px] hover:border-[#006EB6] hover:text-[#006EB6] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 lg:px-3 py-2 lg:py-1.5 min-h-[40px] lg:min-h-[34px] text-xs font-semibold text-[#0A2647] bg-white border border-[#E0E3E8] rounded-md hover:border-[#006EB6] hover:text-[#006EB6] transition-colors cursor-pointer"
                 >
                   {copiedLink ? (
                     <>
@@ -283,150 +395,89 @@ export const NewsDetailPage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-12 items-start">
             {/* COLUMNA PRINCIPAL (8 columnas) */}
             <div className="lg:col-span-8 min-w-0 space-y-8">
-              {/* CASO A: Galería múltiple (2+ fotos) — Díptico / Mosaico editorial respetando proporción real */}
-              {hasMultiGallery && (
-                <section aria-label="Fotografías de la noticia" className="space-y-3">
-                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                    {/* Foto principal (respeta retrato sin recortar violentamente) */}
+              {/* CASO 1: Una sola fotografía — pegada a la izquierda en tablet/PC con texto fluyendo a su derecha y luego debajo */}
+              {gallery.length === 1 && (
+                <div className="flow-root">
+                  <figure className="mb-6 md:float-left md:w-[44%] md:max-w-[360px] md:mr-7 md:mb-5">
                     <button
                       type="button"
                       onClick={(e) => openLightbox(0, e.currentTarget)}
-                      aria-label={`Ampliar fotografía principal de ${item.title}`}
-                      className="sm:col-span-7 relative group border border-[#E0E3E8] bg-[#F5F4EF] p-2 rounded-[4px] overflow-hidden cursor-zoom-in text-left"
+                      aria-label={`Ampliar fotografía de ${item.title}`}
+                      className="relative block w-full text-left border border-[#E0E3E8] bg-[#F5F4EF] rounded-xl overflow-hidden shadow-[0_6px_20px_rgba(10,38,71,0.06)] cursor-zoom-in group"
                     >
-                      <div className="h-[360px] sm:h-[460px] w-full overflow-hidden bg-[#0A2647]/5 flex items-center justify-center rounded-[2px]">
-                        <img
-                          src={gallery[0]}
-                          alt={item.title}
-                          onLoad={(e) => {
-                            const img = e.currentTarget;
-                            setPrimaryOrientation(
-                              img.naturalHeight > img.naturalWidth ? 'portrait' : 'landscape'
-                            );
-                          }}
-                          className="w-full h-full object-contain transition-transform duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.015]"
-                        />
-                      </div>
-                      <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold bg-[#0A2647]/85 text-white rounded-[2px] opacity-90 group-hover:opacity-100">
+                      <img
+                        src={gallery[0]}
+                        alt={item.title}
+                        className="w-full h-auto max-h-[540px] object-cover block transition-transform duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
+                      />
+                      <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold bg-[#0A2647]/85 text-white rounded-md">
                         <Maximize2 className="w-3 h-3" aria-hidden="true" />
-                        Ver completa
+                        Ampliar
                       </span>
                     </button>
+                  </figure>
 
-                    {/* Columna derecha del mosaico: foto(s) complementaria(s) */}
-                    <div
-                      className={`sm:col-span-5 grid gap-3 ${
-                        gallery.length >= 3 ? 'grid-rows-2' : 'grid-rows-1'
-                      }`}
-                    >
-                      {gallery.slice(1, 3).map((imgSrc, subIdx) => {
-                        const realIdx = subIdx + 1;
-                        const remaining = gallery.length - 3;
-                        const isLastWithMore = subIdx === 1 && remaining > 0;
-                        return (
-                          <button
-                            key={`${imgSrc}-${realIdx}`}
-                            type="button"
-                            onClick={(e) => openLightbox(realIdx, e.currentTarget)}
-                            aria-label={`Ampliar fotografía ${realIdx + 1} de ${gallery.length}`}
-                            className="relative group border border-[#E0E3E8] bg-[#F5F4EF] p-2 rounded-[4px] overflow-hidden cursor-zoom-in text-left"
-                          >
-                            <div
-                              className={`w-full overflow-hidden bg-[#0A2647]/5 flex items-center justify-center rounded-[2px] ${
-                                gallery.length >= 3
-                                  ? 'h-[214px]'
-                                  : 'h-auto max-h-[340px] sm:h-[460px] sm:max-h-none'
-                              }`}
-                            >
-                              <img
-                                src={imgSrc}
-                                alt={`${item.title} — fotografía ${realIdx + 1}`}
-                                loading="lazy"
-                                className="w-full h-full object-contain transition-transform duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
-                              />
-                            </div>
-                            {isLastWithMore ? (
-                              <span className="absolute inset-2 bg-[#071A33]/65 text-white font-bold text-sm flex items-center justify-center rounded-[2px]">
-                                +{remaining} fotos más
-                              </span>
-                            ) : (
-                              <span className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-semibold bg-[#0A2647]/80 text-white rounded-[2px]">
-                                {realIdx + 1}/{gallery.length}
-                              </span>
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
+                  <div className="space-y-4 text-[1.04rem] leading-[1.82] text-[#17202E]">
+                    {paragraphs.map((para, idx) => (
+                      <p key={idx}>{para}</p>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* CASO 2: Exactamente 2 fotografías — Fila justificada de altura idéntica (cero franjas grises ni recortes aunque se mezclen vertical + horizontal) */}
+              {gallery.length === 2 && (
+                <section aria-label="Fotografías de la noticia" className="space-y-2.5">
+                  <div className="flex flex-col sm:flex-row sm:items-stretch gap-3">
+                    {gallery.map((imgSrc, idx) => (
+                      <button
+                        key={`${imgSrc}-${idx}`}
+                        type="button"
+                        style={{ flex: `${pairRatios[idx]} 1 0%` }}
+                        onClick={(e) => openLightbox(idx, e.currentTarget)}
+                        aria-label={`Ampliar fotografía ${idx + 1} de 2`}
+                        className="relative group block w-full sm:w-auto border border-[#E0E3E8] bg-[#F5F4EF] rounded-xl overflow-hidden shadow-[0_6px_20px_rgba(10,38,71,0.05)] cursor-zoom-in text-left"
+                      >
+                        <img
+                          src={imgSrc}
+                          alt={`${item.title} — fotografía ${idx + 1}`}
+                          loading={idx === 0 ? 'eager' : 'lazy'}
+                          onLoad={(e) => {
+                            const { naturalWidth, naturalHeight } = e.currentTarget;
+                            if (naturalWidth > 0 && naturalHeight > 0) {
+                              const ar = Math.min(2.2, Math.max(0.45, naturalWidth / naturalHeight));
+                              setPairRatios((prev) =>
+                                idx === 0 ? [ar, prev[1]] : [prev[0], ar]
+                              );
+                            }
+                          }}
+                          className="w-full h-auto sm:h-full object-cover block transition-transform duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
+                        />
+                        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold bg-[#0A2647]/85 text-white rounded-md opacity-90 group-hover:opacity-100">
+                          <Maximize2 className="w-3 h-3" aria-hidden="true" />
+                          {idx + 1}/2
+                        </span>
+                      </button>
+                    ))}
                   </div>
                   <p className="text-xs text-[#4B5768]">
-                    Haz clic en cualquier fotografía para abrirla en el visor a pantalla completa.
+                    Haz clic en cualquier fotografía para abrirla a pantalla completa.
                   </p>
                 </section>
               )}
 
-              {/* CASO B: Una sola fotografía — Adaptativa (retrato lado a lado con texto / horizontal a todo ancho) */}
-              {gallery.length === 1 && (
-                isSinglePortrait ? (
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-7 items-start">
-                    <div className="md:col-span-5">
-                      <button
-                        type="button"
-                        onClick={(e) => openLightbox(0, e.currentTarget)}
-                        aria-label={`Ampliar fotografía de ${item.title}`}
-                        className="relative block w-full text-left border border-[#E0E3E8] bg-[#F5F4EF] p-2 rounded-[4px] cursor-zoom-in group"
-                      >
-                        <div className="w-full max-h-[540px] overflow-hidden bg-[#0A2647]/5 flex items-center justify-center rounded-[2px]">
-                          <img
-                            src={gallery[0]}
-                            alt={item.title}
-                            className="w-full h-auto max-h-[540px] object-contain transition-transform duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.015]"
-                          />
-                        </div>
-                        <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold bg-[#0A2647]/85 text-white rounded-[2px]">
-                          <Maximize2 className="w-3 h-3" aria-hidden="true" />
-                          Ampliar
-                        </span>
-                      </button>
-                    </div>
-
-                    <div className="md:col-span-7 space-y-4 text-[1.03rem] leading-[1.82] text-[#17202E]">
-                      {paragraphs.map((para, idx) => (
-                        <p key={idx}>{para}</p>
-                      ))}
-                    </div>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={(e) => openLightbox(0, e.currentTarget)}
-                    aria-label={`Ampliar fotografía principal de ${item.title}`}
-                    className="relative block w-full text-left border border-[#E0E3E8] bg-[#F5F4EF] p-2 rounded-[4px] cursor-zoom-in group"
-                  >
-                    <div className="w-full max-h-[540px] overflow-hidden bg-[#0A2647]/5 flex items-center justify-center rounded-[2px]">
-                      <img
-                        src={gallery[0]}
-                        alt={item.title}
-                        onLoad={(e) => {
-                          const img = e.currentTarget;
-                          setPrimaryOrientation(
-                            img.naturalHeight > img.naturalWidth ? 'portrait' : 'landscape'
-                          );
-                        }}
-                        className="w-full h-auto max-h-[540px] object-contain transition-transform duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.015]"
-                      />
-                    </div>
-                    <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold bg-[#0A2647]/85 text-white rounded-[2px]">
-                      <Maximize2 className="w-3 h-3" aria-hidden="true" />
-                      Ver en alta resolución
-                    </span>
-                  </button>
-                )
+              {/* CASO 3: 3 o más fotografías — Carrusel interactivo con miniaturas */}
+              {gallery.length >= 3 && (
+                <NewsPhotoCarousel
+                  images={gallery}
+                  title={item.title}
+                  onOpenLightbox={openLightbox}
+                />
               )}
 
               {/* Video embebido (privacy-enhanced youtube-nocookie) */}
               {embedUrl && (
-                <div className="aspect-video border border-[#E0E3E8] rounded-[4px] overflow-hidden bg-[#0A2647]">
+                <div className="aspect-video border border-[#E0E3E8] rounded-xl overflow-hidden bg-[#0A2647]">
                   <iframe
                     src={embedUrl}
                     title={item.title}
@@ -440,39 +491,12 @@ export const NewsDetailPage: React.FC = () => {
                 </div>
               )}
 
-              {/* Cuerpo de texto principal (cuando no se mostró ya al lado de una foto vertical única) */}
-              {!isSinglePortrait && (
+              {/* Cuerpo de texto principal (para 0, 2 o 3+ fotos) */}
+              {gallery.length !== 1 && (
                 <div className="space-y-4 text-[1.05rem] leading-[1.82] text-[#17202E] max-w-[72ch]">
                   {paragraphs.map((para, idx) => (
                     <p key={idx}>{para}</p>
                   ))}
-                </div>
-              )}
-
-              {/* Galería completa cuando hay 4 o más fotos */}
-              {gallery.length > 3 && (
-                <div className="pt-4 border-t border-[#E0E3E8]">
-                  <h2 className="text-xs font-bold uppercase tracking-[0.09em] text-[#0A2647] mb-3 tabular-nums">
-                    Todas las fotografías ({gallery.length})
-                  </h2>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    {gallery.map((imgSrc, idx) => (
-                      <button
-                        key={`${imgSrc}-${idx}`}
-                        type="button"
-                        onClick={(e) => openLightbox(idx, e.currentTarget)}
-                        aria-label={`Abrir fotografía ${idx + 1} de ${gallery.length} en el visor`}
-                        className="aspect-[4/3] overflow-hidden border border-[#E0E3E8] bg-[#F5F4EF] p-1 rounded-[3px] cursor-zoom-in group"
-                      >
-                        <img
-                          src={imgSrc}
-                          alt={`${item.title} — fotografía ${idx + 1}`}
-                          loading="lazy"
-                          className="w-full h-full object-cover transition-transform duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-                        />
-                      </button>
-                    ))}
-                  </div>
                 </div>
               )}
 
@@ -490,9 +514,8 @@ export const NewsDetailPage: React.FC = () => {
 
             {/* BARRA LATERAL EDITORIAL STICKY (4 columnas) */}
             <aside aria-label="Detalles y noticias relacionadas" className="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
-              {/* 1. Documentos y enlaces oficiales (si existen) */}
               {(safePdfUrl || safeExternalUrl) && (
-                <div className="border border-[#E0E3E8] border-t-[3px] border-t-[#0B6079] bg-[#F5F4EF]/80 p-5 rounded-[4px] space-y-3">
+                <div className="border border-[#E0E3E8] border-t-[3px] border-t-[#0B6079] bg-[#F5F4EF]/80 p-5 rounded-xl space-y-3">
                   <h2 className="text-xs font-bold uppercase tracking-[0.09em] text-[#0A2647]">
                     Material y enlaces de la actividad
                   </h2>
@@ -523,8 +546,7 @@ export const NewsDetailPage: React.FC = () => {
                 </div>
               )}
 
-              {/* 2. Ficha editorial rápida */}
-              <div className="border border-[#E0E3E8] border-t-[3px] border-t-[#0A2647] bg-white p-5 rounded-[4px]">
+              <div className="border border-[#E0E3E8] border-t-[3px] border-t-[#0A2647] bg-white p-5 rounded-xl">
                 <h2 className="text-xs font-bold uppercase tracking-[0.09em] text-[#0A2647] mb-3.5">
                   Ficha de la publicación
                 </h2>
@@ -552,9 +574,8 @@ export const NewsDetailPage: React.FC = () => {
                 </dl>
               </div>
 
-              {/* 3. Otras noticias recientes */}
               {relatedNews.length > 0 && (
-                <div className="border border-[#E0E3E8] bg-white p-5 rounded-[4px]">
+                <div className="border border-[#E0E3E8] bg-white p-5 rounded-xl">
                   <div className="flex items-center justify-between gap-2 mb-4">
                     <h2 className="text-xs font-bold uppercase tracking-[0.09em] text-[#0A2647]">
                       Otras noticias recientes
@@ -574,7 +595,7 @@ export const NewsDetailPage: React.FC = () => {
                         to={`/noticias/${rel.slug}`}
                         className="group py-3 first:pt-0 last:pb-0 flex items-start gap-3"
                       >
-                        <div className="w-16 h-16 rounded-[3px] overflow-hidden border border-[#E0E3E8] bg-[#0A2647] shrink-0 flex items-center justify-center">
+                        <div className="w-16 h-16 rounded-lg overflow-hidden border border-[#E0E3E8] bg-[#0A2647] shrink-0 flex items-center justify-center">
                           {rel.imageUrl ? (
                             <img
                               src={rel.imageUrl}
@@ -636,7 +657,7 @@ export const NewsDetailPage: React.FC = () => {
 
             {gallery.length > 1 && (
               <>
-                <span className="absolute top-6 left-6 font-mono-tech text-xs font-semibold text-white/85 bg-white/10 px-3 py-1 rounded-full tabular-nums">
+                <span className="absolute top-6 left-6 text-xs font-semibold text-white/90 bg-white/15 px-3 py-1 rounded-full tabular-nums">
                   {lightboxIdx + 1} / {gallery.length}
                 </span>
                 <button
@@ -681,7 +702,7 @@ export const NewsDetailPage: React.FC = () => {
                 onClick={(e) => e.stopPropagation()}
                 src={gallery[lightboxIdx]}
                 alt={`${item.title} — fotografía ${lightboxIdx + 1}`}
-                className="max-h-[88vh] max-w-[92vw] object-contain rounded-[4px] shadow-[0_20px_50px_rgba(7,26,51,0.45)]"
+                className="max-h-[88vh] max-w-[92vw] object-contain rounded-lg shadow-[0_20px_50px_rgba(7,26,51,0.45)]"
               />
             </AnimatePresence>
           </motion.div>

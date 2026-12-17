@@ -42,7 +42,7 @@ export const CorpusKwicPage: React.FC = () => {
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                       <h2 className="text-xl font-bold text-[#0A2647]">{corp.name}</h2>
-                      <span className="font-mono-tech inline-block px-2.5 py-0.5 text-xs font-semibold rounded-[2px] bg-[#E6F4F6] text-[#0B6079]">
+                      <span className="inline-block px-3 py-0.5 text-xs font-semibold tracking-[0.04em] rounded-full bg-[#E6F4F6] text-[#0B6079]">
                         {corp.code}
                       </span>
                     </div>

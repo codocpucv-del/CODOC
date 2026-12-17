@@ -41,7 +41,7 @@ export const NotFoundPage: React.FC = () => {
         <Reveal immediate>
           <div className="border border-[#E0E3E8] border-t-[3px] border-t-[#A81916] bg-[#F5F4EF]/65 p-7 sm:p-10 rounded-[4px] mb-10">
             <div className="flex flex-wrap items-center gap-2.5 mb-3">
-              <span className="font-mono-tech text-xs font-semibold px-2.5 py-1 rounded-[2px] bg-[#FEF2F2] border border-[#FECACA] text-[#A81916]">
+              <span className="text-xs font-bold tracking-[0.06em] px-3 py-1 rounded-full bg-[#FEF2F2] border border-[#FECACA] text-[#A81916]">
                 ERROR 404
               </span>
               <span className="text-xs font-bold uppercase tracking-[0.08em] text-[#4B5768]">

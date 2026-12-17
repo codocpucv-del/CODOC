@@ -171,7 +171,7 @@ export const EditorialImageStage: React.FC<EditorialImageStageProps> = ({
             aria-hidden="true"
             className="absolute top-0 left-0 right-0 h-[2px] bg-[#0B6079] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
           />
-          <span className="font-mono-tech uppercase tracking-[0.08em] text-[#0A2647] font-semibold">
+          <span className="uppercase tracking-[0.08em] text-[#0A2647] font-bold">
             {captionLeft}
           </span>
           <span>{captionRight}</span>
@@ -220,7 +220,7 @@ export const EditorialImageStage: React.FC<EditorialImageStageProps> = ({
               alt={alt}
               className="max-h-[82vh] max-w-[92vw] object-contain rounded-[3px] shadow-[0_24px_60px_rgba(7,26,51,0.5)] border border-white/15"
             />
-            <p className="mt-3 text-xs text-[#CBD5E1] font-mono-tech tracking-[0.04em]">
+            <p className="mt-3 text-xs text-[#CBD5E1] font-medium tracking-[0.03em]">
               {captionLeft} · {captionRight}
             </p>
           </motion.div>

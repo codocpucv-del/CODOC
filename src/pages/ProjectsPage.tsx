@@ -34,14 +34,14 @@ export const ProjectsPage: React.FC = () => {
         <div className="space-y-6">
           {db.projects.map((proj) => (
             <Reveal key={proj.id}>
-              <article className="border border-[#E0E3E8] border-t-[3px] border-t-[#A81916] bg-white p-6 sm:p-8 rounded-[4px]">
+              <article className="border border-[#E0E3E8] border-t-[3px] border-t-[#A81916] bg-white p-6 sm:p-8 rounded-xl shadow-[0_2px_12px_rgba(10,38,71,0.04)]">
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-[#E0E3E8]">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="font-mono-tech text-xs font-semibold px-2.5 py-1 bg-[#E8EFF7] text-[#0A2647] rounded-[2px]">
+                    <span className="text-xs font-bold tracking-[0.02em] px-3 py-1 bg-[#E8EFF7] text-[#0A2647] rounded-full tabular-nums">
                       {proj.code}
                     </span>
                     <span
-                      className={`text-xs font-bold uppercase tracking-[0.06em] px-2.5 py-1 rounded-[2px] ${
+                      className={`text-xs font-bold uppercase tracking-[0.05em] px-3 py-1 rounded-full ${
                         proj.status === 'Vigente'
                           ? 'bg-[#DCFCE7] text-[#166534]'
                           : 'bg-[#F5F4EF] text-[#4B5768] border border-[#E0E3E8]'

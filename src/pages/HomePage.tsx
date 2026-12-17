@@ -176,40 +176,38 @@ export const HomePage: React.FC = () => {
                 <StaggerItem key={member.id} className="h-full">
                   <Link
                     to={`/equipo/${member.slug}`}
-                    className="group relative flex flex-col bg-white border border-[#E0E3E8] rounded-[4px] overflow-hidden transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-[#006EB6] hover:shadow-[0_14px_30px_rgba(10,38,71,0.10)] h-full"
+                    className="group relative flex flex-col bg-white border border-[#E0E3E8] rounded-2xl overflow-hidden transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-[#006EB6]/55 hover:shadow-[0_14px_30px_rgba(10,38,71,0.09)] h-full"
                   >
-                    <div className="aspect-[4/5] bg-[#0A2647] overflow-hidden relative flex items-center justify-center">
-                      {member.photoUrl ? (
-                        <img
-                          src={member.photoUrl}
-                          alt={member.fullName}
-                          loading="lazy"
-                          style={{ objectPosition: member.photoPosition }}
-                          className="w-full h-full object-cover transition-transform duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-[#0A2647] relative flex flex-col items-center justify-center p-6">
-                          <div
-                            aria-hidden="true"
-                            className="absolute inset-3 border border-white/15 rounded-[2px]"
+                    <div className="p-2.5 sm:p-3 pb-0">
+                      <div className="aspect-[4/5] bg-[#0A2647] rounded-xl overflow-hidden relative flex items-center justify-center">
+                        {member.photoUrl ? (
+                          <img
+                            src={member.photoUrl}
+                            alt={member.fullName}
+                            loading="lazy"
+                            style={{ objectPosition: member.photoPosition }}
+                            className="w-full h-full object-cover transition-transform duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                           />
-                          <span className="font-mono-tech text-3xl font-semibold tracking-[0.14em] text-white/95">
-                            {member.monogram}
-                          </span>
-                          <span className="text-[0.72rem] uppercase tracking-[0.12em] text-[#93C5FD] mt-2">
-                            ILCL · PUCV
-                          </span>
-                        </div>
-                      )}
+                        ) : (
+                          <div className="w-full h-full bg-gradient-to-br from-[#0A2647] via-[#0B3B60] to-[#0B6079] relative flex flex-col items-center justify-center p-5">
+                            <span className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/12 border border-white/25 flex items-center justify-center text-xl sm:text-2xl font-bold tracking-[0.06em] text-white">
+                              {member.monogram}
+                            </span>
+                            <span className="text-[0.68rem] uppercase tracking-[0.14em] text-[#BAE6FD] mt-2.5 font-semibold">
+                              ILCL · PUCV
+                            </span>
+                          </div>
+                        )}
+                      </div>
                     </div>
 
-                    <div className="p-3 sm:p-4 flex-1 flex flex-col justify-between gap-2.5 sm:gap-3">
+                    <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-2.5 sm:gap-3">
                       <div>
                         <h3 className="text-sm sm:text-base font-bold text-[#0A2647] leading-snug group-hover:text-[#006EB6] transition-colors">
                           {member.fullName}
                         </h3>
                         <span
-                          className={`inline-block mt-1.5 px-2 py-0.5 text-[0.72rem] font-semibold rounded-[2px] ${roleMeta.badgeClass}`}
+                          className={`inline-block mt-1.5 px-2.5 py-0.5 text-[0.72rem] font-semibold rounded-full ${roleMeta.badgeClass}`}
                         >
                           {member.roleTitle}
                         </span>
@@ -231,7 +229,7 @@ export const HomePage: React.FC = () => {
 
                     <span
                       aria-hidden="true"
-                      className={`absolute bottom-0 left-0 right-0 h-[2.5px] ${roleMeta.accentBarClass} origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]`}
+                      className={`absolute bottom-0 left-0 right-0 h-[3px] ${roleMeta.accentBarClass} origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]`}
                     />
                   </Link>
                 </StaggerItem>
@@ -242,14 +240,14 @@ export const HomePage: React.FC = () => {
               <StaggerItem className="h-full">
                 <Link
                   to="/equipo"
-                  className="group flex flex-col justify-between p-6 bg-[#0A2647] text-white border border-[#0A2647] rounded-[4px] h-full transition-[transform,background-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:bg-[#0B6079] hover:shadow-[0_14px_30px_rgba(10,38,71,0.18)]"
+                  className="group flex flex-col justify-between p-6 bg-[#0A2647] text-white border border-[#0A2647] rounded-2xl h-full transition-[transform,background-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:bg-[#0B6079] hover:shadow-[0_14px_30px_rgba(10,38,71,0.18)]"
                 >
-                  <div className="w-10 h-10 rounded-[3px] bg-white/12 flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-xl bg-white/12 flex items-center justify-center">
                     <Users className="w-5 h-5 text-white" aria-hidden="true" />
                   </div>
 
                   <div>
-                    <span className="font-mono-tech text-3xl font-bold tabular-nums block">
+                    <span className="text-3xl font-bold tabular-nums tracking-tight block">
                       +{extraCount}
                     </span>
                     <h3 className="text-base font-bold text-white mt-1 leading-snug">

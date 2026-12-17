@@ -135,7 +135,7 @@ export const NewsCarousel: React.FC<NewsCarouselProps> = ({ items }) => {
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             </motion.button>
 
-            <span className="font-mono-tech text-xs font-semibold text-[#0A2647] px-2 tabular-nums">
+            <span className="text-xs font-semibold text-[#0A2647] px-2 tabular-nums">
               {String(selectedIndex + 1).padStart(2, '0')} / {String(snapCount).padStart(2, '0')}
             </span>
 

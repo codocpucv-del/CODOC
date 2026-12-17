@@ -66,7 +66,7 @@ export const LinesPage: React.FC = () => {
                           key={idx}
                           className="p-4 rounded-[3px] bg-[#E6F4F6]/65 border border-[#BCE1EA]"
                         >
-                          <p className="font-mono-tech text-sm font-semibold text-[#0A2647] leading-relaxed">
+                          <p className="text-[0.96rem] italic font-medium text-[#0A2647] leading-relaxed">
                             {ex.quote}
                           </p>
                           <p className="text-sm text-[#334155] mt-1.5">{ex.explanation}</p>
@@ -87,7 +87,7 @@ export const LinesPage: React.FC = () => {
                           key={idx}
                           className="p-4 rounded-[3px] bg-[#FEF2F2] border border-[#FECACA]"
                         >
-                          <p className="font-mono-tech text-sm font-semibold text-[#991B1B] leading-relaxed">
+                          <p className="text-[0.96rem] italic font-medium text-[#991B1B] leading-relaxed">
                             {anti.quote}
                           </p>
                           <p className="text-sm text-[#4B5768] mt-1.5">{anti.explanation}</p>

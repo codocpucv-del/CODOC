@@ -58,8 +58,8 @@ export const MemberDetailPage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-9 items-start">
             {/* Photo & Academic Links */}
             <Reveal className="lg:col-span-4">
-              <div className="border border-[#E0E3E8] bg-[#F5F4EF] p-2.5 rounded-[4px]">
-                <div className="aspect-square bg-[#0A2647] overflow-hidden flex items-center justify-center">
+              <div className="border border-[#E0E3E8] bg-[#F5F4EF] p-3 rounded-2xl shadow-[0_6px_22px_rgba(10,38,71,0.05)]">
+                <div className="aspect-square bg-gradient-to-br from-[#0A2647] via-[#0B3B60] to-[#0B6079] rounded-xl overflow-hidden flex items-center justify-center">
                   {member.photoUrl ? (
                     <img
                       src={member.photoUrl}
@@ -68,7 +68,7 @@ export const MemberDetailPage: React.FC = () => {
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <span className="text-6xl font-bold tracking-widest text-white/90">
+                    <span className="w-28 h-28 rounded-full bg-white/12 border border-white/25 flex items-center justify-center text-4xl font-bold tracking-[0.06em] text-white">
                       {member.monogram}
                     </span>
                   )}
@@ -84,7 +84,7 @@ export const MemberDetailPage: React.FC = () => {
                         href={sanitizeHref(member.orcidUrl)!}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 px-3 lg:px-2.5 py-2 lg:py-1 min-h-[38px] lg:min-h-0 text-xs font-semibold bg-white border border-[#E0E3E8] rounded-[3px] text-[#0A2647] hover:border-[#006EB6] hover:text-[#006EB6]"
+                        className="inline-flex items-center gap-1 px-3 py-2 lg:py-1 min-h-[38px] lg:min-h-0 text-xs font-semibold bg-white border border-[#E0E3E8] rounded-full text-[#0A2647] hover:border-[#006EB6] hover:text-[#006EB6]"
                       >
                         ORCID <ExternalLink className="w-3 h-3" />
                       </a>
@@ -94,7 +94,7 @@ export const MemberDetailPage: React.FC = () => {
                         href={sanitizeHref(member.scholarUrl)!}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 px-3 lg:px-2.5 py-2 lg:py-1 min-h-[38px] lg:min-h-0 text-xs font-semibold bg-white border border-[#E0E3E8] rounded-[3px] text-[#0A2647] hover:border-[#006EB6] hover:text-[#006EB6]"
+                        className="inline-flex items-center gap-1 px-3 py-2 lg:py-1 min-h-[38px] lg:min-h-0 text-xs font-semibold bg-white border border-[#E0E3E8] rounded-full text-[#0A2647] hover:border-[#006EB6] hover:text-[#006EB6]"
                       >
                         Google Scholar <ExternalLink className="w-3 h-3" />
                       </a>
@@ -104,7 +104,7 @@ export const MemberDetailPage: React.FC = () => {
                         href={sanitizeHref(member.researchgateUrl)!}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 px-3 lg:px-2.5 py-2 lg:py-1 min-h-[38px] lg:min-h-0 text-xs font-semibold bg-white border border-[#E0E3E8] rounded-[3px] text-[#0A2647] hover:border-[#006EB6] hover:text-[#006EB6]"
+                        className="inline-flex items-center gap-1 px-3 py-2 lg:py-1 min-h-[38px] lg:min-h-0 text-xs font-semibold bg-white border border-[#E0E3E8] rounded-full text-[#0A2647] hover:border-[#006EB6] hover:text-[#006EB6]"
                       >
                         ResearchGate <ExternalLink className="w-3 h-3" />
                       </a>
@@ -114,7 +114,7 @@ export const MemberDetailPage: React.FC = () => {
                         href={sanitizeHref(member.academiaUrl)!}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 px-3 lg:px-2.5 py-2 lg:py-1 min-h-[38px] lg:min-h-0 text-xs font-semibold bg-white border border-[#E0E3E8] rounded-[3px] text-[#0A2647] hover:border-[#006EB6] hover:text-[#006EB6]"
+                        className="inline-flex items-center gap-1 px-3 py-2 lg:py-1 min-h-[38px] lg:min-h-0 text-xs font-semibold bg-white border border-[#E0E3E8] rounded-full text-[#0A2647] hover:border-[#006EB6] hover:text-[#006EB6]"
                       >
                         Academia.edu <ExternalLink className="w-3 h-3" />
                       </a>
@@ -146,7 +146,7 @@ export const MemberDetailPage: React.FC = () => {
 
             {/* Bio in 3rd Person + Personal Lines + Publications */}
             <Reveal delay={0.08} className="lg:col-span-8">
-              <span className="inline-block px-2.5 py-0.5 text-[0.74rem] font-bold uppercase tracking-[0.07em] rounded-[2px] bg-[#E6F4F6] text-[#0B6079] mb-2">
+              <span className="inline-block px-3 py-1 text-[0.74rem] font-bold uppercase tracking-[0.06em] rounded-full bg-[#E6F4F6] text-[#0B6079] mb-2">
                 {member.roleTitle}
               </span>
               <h1 className="text-[clamp(1.8rem,2.8vw,2.45rem)] font-bold text-[#0A2647] leading-tight">
@@ -174,7 +174,7 @@ export const MemberDetailPage: React.FC = () => {
                   {member.personalLines.map((tag) => (
                     <span
                       key={tag}
-                      className="px-3 py-1.5 text-xs font-semibold bg-[#F5F4EF] border border-[#E0E3E8] rounded-[3px] text-[#0A2647]"
+                      className="px-3.5 py-1.5 text-xs font-semibold bg-[#F5F4EF] border border-[#E0E3E8] rounded-full text-[#0A2647]"
                     >
                       {tag}
                     </span>
@@ -206,10 +206,10 @@ export const MemberDetailPage: React.FC = () => {
                     {memberPublications.map((pub) => (
                       <div key={pub.id} className="py-4">
                         <div className="flex flex-wrap items-center gap-2 mb-1">
-                          <span className="px-2 py-0.5 text-[0.7rem] font-bold uppercase tracking-[0.06em] rounded-[2px] bg-[#E8EFF7] text-[#0A2647]">
+                          <span className="px-2.5 py-0.5 text-[0.7rem] font-bold uppercase tracking-[0.05em] rounded-full bg-[#E8EFF7] text-[#0A2647]">
                             {pub.pubType}
                           </span>
-                          <span className="font-mono-tech text-xs text-[#4B5768] tabular-nums">
+                          <span className="text-xs font-semibold text-[#4B5768] tabular-nums">
                             {pub.yearLabel ?? pub.year}
                           </span>
                           {pub.awardNote && (

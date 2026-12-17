@@ -387,7 +387,7 @@ export const PublicationsPage: React.FC = () => {
                   >
                     <div className="flex flex-wrap items-center gap-2 mb-1.5">
                       <span
-                        className={`px-2 py-0.5 text-[0.72rem] font-bold uppercase tracking-[0.06em] rounded-[2px] ${
+                        className={`px-2.5 py-0.5 text-[0.72rem] font-bold uppercase tracking-[0.06em] rounded-full ${
                           pub.pubType === 'Tesis asociada'
                             ? 'bg-[#DCFCE7] text-[#166534]'
                             : pub.pubType === 'Artículo'
@@ -397,11 +397,11 @@ export const PublicationsPage: React.FC = () => {
                       >
                         {pub.pubType}
                       </span>
-                      <span className="font-mono-tech text-xs font-semibold text-[#4B5768] tabular-nums">
+                      <span className="text-xs font-semibold text-[#4B5768] tabular-nums">
                         {pub.yearLabel ?? pub.year}
                       </span>
                       {pub.awardNote && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[0.72rem] font-bold rounded-[2px] bg-[#F8F3ED] text-[#634C34] border border-[#D7C2A9]">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 text-[0.72rem] font-bold rounded-full bg-[#F8F3ED] text-[#634C34] border border-[#D7C2A9]">
                           <Award className="w-3 h-3" aria-hidden="true" />
                           Distinción académica
                         </span>
