@@ -31,8 +31,8 @@ import {
   syncTeamMember,
   uploadFileToStorage,
 } from '../services/codocApi';
+import { buildKwicCsvContent, buildKwicXlsxBlob } from '../utils/kwicExport';
 import {
-  escapeCsvCell,
   safeJsonParse,
   validateFileMagicBytes,
   validatePasswordStrength,
@@ -851,31 +851,9 @@ export const CodocProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
       zip.file('base_datos.json', JSON.stringify(db, null, 2));
 
-      const kwicHeader = [
-        'Fuente',
-        'Intervencion',
-        'Contexto_Izquierdo',
-        'Unidad_de_Interes',
-        'Contexto_Derecho',
-        'Categoria_Funcional',
-        'Posicion_Sintactica',
-        'Funcion_Pragmatica',
-        'Es_Antiejemplo',
-      ].join(';');
-      const kwicRows = db.kwicEntries.map((row) =>
-        [
-          escapeCsvCell(row.sourcePlatform),
-          escapeCsvCell(row.interactionType),
-          escapeCsvCell(row.leftContext),
-          escapeCsvCell(row.interestUnit),
-          escapeCsvCell(row.rightContext),
-          escapeCsvCell(row.functionalCategory),
-          escapeCsvCell(row.syntacticPosition),
-          escapeCsvCell(row.pragmaticFunction),
-          row.isAntiexample ? 'SI' : 'NO',
-        ].join(';')
-      );
-      zip.file('kwic_export_excel.csv', '\uFEFF' + [kwicHeader, ...kwicRows].join('\n'));
+      zip.file('kwic_export_excel.csv', buildKwicCsvContent(db.kwicEntries));
+      const kwicXlsxBlob = await buildKwicXlsxBlob(db.kwicEntries);
+      zip.file('kwic_export_excel.xlsx', kwicXlsxBlob);
 
       // Recolecta todas las URLs de imágenes y PDFs referenciados para incluir sus binarios en archivos/
       const assetUrls = new Set<string>();
@@ -930,7 +908,8 @@ export const CodocProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           '==============================================================',
           'Contenido del paquete:',
           '- base_datos.json          : Copia íntegra de las 9 tablas (restaurable desde el panel de gestión).',
-          '- kwic_export_excel.csv    : Concordancias KWIC en formato CSV UTF-8 BOM listo para Excel.',
+          '- kwic_export_excel.xlsx   : Concordancias KWIC ordenadas y formateadas en libro nativo Excel.',
+          '- kwic_export_excel.csv    : Concordancias KWIC ordenadas en CSV UTF-8 BOM para reimportar.',
           '- archivos/media/          : Copias físicas de fotografías y recursos gráficos del sitio.',
           '- archivos/documents/      : Copias físicas de documentos PDF subidos.',
           '- archivos/manifest.json   : Inventario de trazabilidad de cada archivo archivado.',

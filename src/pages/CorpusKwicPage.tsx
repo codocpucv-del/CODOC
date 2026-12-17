@@ -57,7 +57,7 @@ export const CorpusKwicPage: React.FC = () => {
             ))}
           </div>
 
-          {/* Laboratorio KWIC Interactivo */}
+          {/* Explorador KWIC Interactivo */}
           <Reveal>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-4">
               <div>

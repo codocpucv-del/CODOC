@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Check, ChevronLeft, ChevronRight, Copy, Download, RotateCcw, Search, X } from 'lucide-react';
 import { useCodoc } from '../context/CodocContext';
 import { EXIT_EASE, SNAPPY_EASE, SPRING_PILL } from './MotionPrimitives';
-import { escapeCsvCell } from '../utils/security';
+import { buildKwicXlsxBlob } from '../utils/kwicExport';
 
 interface KwicExplorerWidgetProps {
   pageSize?: number;
@@ -150,41 +150,20 @@ export const KwicExplorerWidget: React.FC<KwicExplorerWidgetProps> = ({
     }
   };
 
-  const downloadCsvExcel = () => {
+  const downloadExcel = async () => {
     if (filtered.length === 0) return;
-    const headers = [
-      'Fuente',
-      'Intervencion',
-      'Contexto_Izquierdo',
-      'Unidad_de_Interes',
-      'Contexto_Derecho',
-      'Categoria_Funcional',
-      'Posicion_Sintactica',
-      'Funcion_Pragmatica',
-      'Antiejemplo',
-    ];
-    const rows = filtered.map((r) =>
-      [
-        escapeCsvCell(r.sourcePlatform),
-        escapeCsvCell(r.interactionType),
-        escapeCsvCell(r.leftContext),
-        escapeCsvCell(r.interestUnit),
-        escapeCsvCell(r.rightContext),
-        escapeCsvCell(r.functionalCategory),
-        escapeCsvCell(r.syntacticPosition),
-        escapeCsvCell(r.pragmaticFunction),
-        r.isAntiexample ? 'SI' : 'NO',
-      ].join(';')
-    );
-    const csvContent = '\uFEFF' + [headers.join(';'), ...rows].join('\n');
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `codoc-kwic-muestra-${new Date().toISOString().slice(0, 10)}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast(`CSV compatible con Excel descargado (${filtered.length} concordancias)`);
+    try {
+      const blob = await buildKwicXlsxBlob(filtered);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `codoc-kwic-muestra-${new Date().toISOString().slice(0, 10)}.xlsx`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Excel (.xlsx) ordenado descargado (${filtered.length} concordancias)`);
+    } catch {
+      showToast('No se pudo generar el archivo Excel. Inténtalo nuevamente.');
+    }
   };
 
   return (
@@ -280,11 +259,11 @@ export const KwicExplorerWidget: React.FC<KwicExplorerWidgetProps> = ({
         <button
           type="button"
           disabled={filtered.length === 0}
-          onClick={downloadCsvExcel}
+          onClick={downloadExcel}
           className="btn-editorial btn-editorial-outline text-xs py-2.5 w-full sm:w-auto justify-center tabular-nums disabled:opacity-45 disabled:pointer-events-none"
         >
           <Download className="w-3.5 h-3.5" aria-hidden="true" />
-          Exportar CSV ({filtered.length})
+          Exportar Excel ({filtered.length})
         </button>
       </div>
 

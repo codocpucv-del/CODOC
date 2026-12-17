@@ -272,7 +272,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 5. LABORATORIO KWIC EN PORTADA */}
+      {/* 5. EXPLORADOR KWIC EN PORTADA */}
       <PucvRibbonExpandStage />
     </>
   );

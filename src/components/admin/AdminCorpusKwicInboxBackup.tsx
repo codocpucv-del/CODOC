@@ -55,7 +55,7 @@ export const AdminCorpusKwicTab: React.FC = () => {
       'YouTube;Comentario;"me pareció interesante el video,";"igual";"creo que faltó otro ejemplo.";"Conector discursivo";"Inicial de cláusula";"Contraargumentación atenuada";NO';
     const sample2 =
       'Instagram;Respuesta;"ese texto es";"igual";"al que leímos en clases.";"Antiejemplo (no discursivo)";"Integrada";"Adjetivo comparativo literal";SI';
-    const blob = new Blob(['\uFEFF' + [header, sample1, sample2].join('\n')], {
+    const blob = new Blob(['\uFEFF' + [header, sample1, sample2].join('\r\n')], {
       type: 'text/csv;charset=utf-8;',
     });
     const url = URL.createObjectURL(blob);
@@ -71,8 +71,9 @@ export const AdminCorpusKwicTab: React.FC = () => {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
-      const text = String(reader.result ?? '');
-      const lines = text.split(/\r?\n/).filter((l) => l.trim().length > 0);
+      const text = String(reader.result ?? '').replace(/^\uFEFF/, '');
+      const rawLines = text.split(/\r?\n/).filter((l) => l.trim().length > 0);
+      const lines = /^sep\s*=/i.test(rawLines[0] ?? '') ? rawLines.slice(1) : rawLines;
       if (lines.length < 2) {
         showToast('El CSV debe tener una fila de encabezado y al menos una concordancia');
         return;

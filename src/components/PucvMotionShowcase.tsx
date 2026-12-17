@@ -15,12 +15,12 @@ const LINGUISTIC_FUNCTIONS = [
 
 /**
  * Reservado como componente vacío por compatibilidad de exportación:
- * la apertura editorial del Laboratorio KWIC vive integrada en PucvRibbonExpandStage.
+ * la apertura editorial del explorador KWIC vive integrada en PucvRibbonExpandStage.
  */
 export const KineticScrollHeadline: React.FC = () => null;
 
 /**
- * Escenario Editorial del Laboratorio KWIC en Portada:
+ * Escenario Editorial de KWIC en Portada:
  * - Retícula arquitectónica limpia sobre lienzo blanco.
  * - Rotador lingüístico en el titular ("discursiva / pragmática / argumentativa / interactiva")
  *   con rodillo vertical suave y subrayado adaptable al ancho de cada palabra (pausable en hover).
@@ -168,7 +168,7 @@ export const PucvRibbonExpandStage: React.FC = () => {
             <div className="inline-flex items-center gap-2.5">
               <Terminal className="w-3.5 h-3.5 text-[#78BDEC]" aria-hidden="true" />
               <span className="text-xs font-bold uppercase tracking-[0.08em] text-white">
-                Laboratorio KWIC · CODOC
+                KWIC · CODOC
               </span>
               <span aria-hidden="true" className="hidden sm:inline-block h-3.5 w-px bg-white/20" />
               <div className="hidden sm:inline-flex items-center gap-1.5">
