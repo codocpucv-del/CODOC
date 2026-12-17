@@ -114,19 +114,22 @@ export const SEED_DATA: CodocDatabase = {
     {
       "id": "mem-vannia",
       "slug": "vannia-fernandez",
-      "fullName": "Vannia Fernández",
+      "fullName": "Vannia Marion de Jesús Fernández-Mutis",
       "roleTitle": "Personal Técnico",
-      "academicDegree": "Investigadora ILCL · Pontificia Universidad Católica de Valparaíso",
-      "bioThirdPerson": "Forma parte del personal técnico del grupo de investigación CODOC en el Instituto de Literatura y Ciencias del Lenguaje de la Pontificia Universidad Católica de Valparaíso. Colabora en la sistematización y análisis pragmático-discursivo de corpus digitales en español, así como en ponencias, sesiones de pósters y actividades de vinculación con el medio del grupo.",
+      "academicDegree": "Magíster (c) en Lingüística Aplicada · Pontificia Universidad Católica de Valparaíso",
+      "bioThirdPerson": "Vannia es licenciada en Lingüística y Literatura por la Pontificia Universidad Católica de Valparaíso (PUCV), candidata a magíster en Lingüística Aplicada en la misma casa de estudios con beca ANID y diplomada en Inteligencia Artificial por la PUCV. Sus líneas de investigación abarcan el análisis del discurso, la lingüística de corpus y la lingüística computacional. Se desempeña como profesora agregada en el Instituto de Literatura y Ciencias del Lenguaje (ILCL) de la PUCV, donde imparte docencia en escritura académica. Su trabajo investigativo integra metodologías cualitativas y programación en Python para el estudio de corpus, con énfasis en el diseño de procedimientos computacionales híbridos para examinar imaginarios sociotécnicos de la inteligencia artificial en prensa. Ha presentado sus resultados en congresos nacionales e internacionales de lingüística y estudios del discurso, y en 2026 recibió el Reconocimiento a la proyección en investigación otorgado por el ILCL de la PUCV. En este proyecto participa como personal técnico, a cargo de la preparación del corpus y el desarrollo de clasificadores lingüísticos.",
       "personalLines": [
-        "Análisis pragmático-discursivo",
+        "Análisis del discurso",
         "Lingüística de corpus",
-        "Discurso digital y vinculación con el medio"
+        "Escritura académica",
+        "Inteligencia artificial y corpus"
       ],
       "photoUrl": null,
       "photoPosition": "center 20%",
       "monogram": "VF",
+      "institutionalEmail": "vannia.fernandez@pucv.cl",
       "showEmail": false,
+      "orcidUrl": "https://orcid.org/0009-0006-3140-1183",
       "displayOrder": 3,
       "isActive": true
     },

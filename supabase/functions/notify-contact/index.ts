@@ -3,7 +3,7 @@
 // Secrets opcionales en Supabase Dashboard:
 //   RESEND_API_KEY       -> API key gratuita de Resend (plan Free: 3.000 correos/mes)
 //   CONTACT_NOTIFY_EMAIL -> codoc.pucv@gmail.com
-//   CONTACT_FROM_EMAIL   -> CODOC PUCV <onboarding@resend.dev> (o dominio verificado)
+//   CONTACT_FROM_EMAIL   -> CODOC · ILCL · PUCV <contacto@grupocodoc.com> (dominio verificado en Resend)
 //   ALLOWED_ORIGINS      -> Lista adicional separada por comas (ej. https://preview.codoc.pucv.cl)
 //   RATE_LIMIT_SALT      -> Sal privada para hashear IPs en el control de tasa
 
@@ -260,7 +260,8 @@ Deno.serve(async (req: Request) => {
     // Notificación opcional vía Resend
     const resendKey = Deno.env.get('RESEND_API_KEY');
     const notifyEmail = Deno.env.get('CONTACT_NOTIFY_EMAIL') ?? 'codoc.pucv@gmail.com';
-    const fromEmail = Deno.env.get('CONTACT_FROM_EMAIL') ?? 'CODOC PUCV <onboarding@resend.dev>';
+    const fromEmail =
+      Deno.env.get('CONTACT_FROM_EMAIL') ?? 'CODOC · ILCL · PUCV <contacto@grupocodoc.com>';
 
     if (!resendKey) {
       return jsonResponse({ ok: true, emailSent: false }, 200, corsHeaders);
