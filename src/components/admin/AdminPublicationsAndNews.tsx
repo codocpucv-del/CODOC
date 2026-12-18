@@ -404,7 +404,7 @@ export const AdminNewsTab: React.FC = () => {
         slug,
         title: title.trim(),
         category: category.trim() || 'Congreso',
-        publishedDate,
+        publishedDate: publishedDate || new Date().toISOString().slice(0, 10),
         summary: summary.trim(),
         body: body.trim() || summary.trim(),
         imageUrl: imageUrl || undefined,
