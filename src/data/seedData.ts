@@ -203,6 +203,38 @@ export const SEED_DATA: CodocDatabase = {
       "websiteUrl": "https://qymera.cl",
       "displayOrder": 6,
       "isActive": true
+    },
+    {
+      "id": "mem-rogelio-nazar",
+      "slug": "rogelio-nazar",
+      "fullName": "Rogelio Nazar",
+      "roleTitle": "Colaborador",
+      "roleGroup": "colaboradores",
+      "academicDegree": "",
+      "bioThirdPerson": "",
+      "personalLines": [],
+      "photoUrl": null,
+      "photoPosition": "center 20%",
+      "monogram": "RN",
+      "showEmail": false,
+      "displayOrder": 7,
+      "isActive": true
+    },
+    {
+      "id": "mem-irene-renau",
+      "slug": "irene-renau",
+      "fullName": "Irene Renau",
+      "roleTitle": "Colaboradora",
+      "roleGroup": "colaboradores",
+      "academicDegree": "",
+      "bioThirdPerson": "",
+      "personalLines": [],
+      "photoUrl": null,
+      "photoPosition": "center 20%",
+      "monogram": "IR",
+      "showEmail": false,
+      "displayOrder": 8,
+      "isActive": true
     }
   ],
   "projects": [
