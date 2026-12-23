@@ -36,40 +36,31 @@ export const HomePage: React.FC = () => {
 
   return (
     <>
-      {/* 1. HERO EDITORIAL — En escritorio: lado a lado. En celular: fondo atmosférico estilo Aurora + Campus Sausalito tras el texto */}
-      <section className="relative border-b border-[#E0E3E8] bg-white overflow-hidden">
-        {/* Backdrop atmosférico exclusivo para celular/tablet (< lg) */}
-        <div
-          aria-hidden="true"
-          className="lg:hidden absolute inset-0 pointer-events-none select-none overflow-hidden"
-        >
-          <img
-            src={db.siteSettings.heroImageUrl}
-            alt=""
-            className="w-full h-full object-cover object-center opacity-[0.26] hero-mobile-kenburns"
-          />
-          <div className="absolute inset-0 hero-mobile-aurora" />
-          <div className="absolute inset-0 bg-gradient-to-b from-white/88 via-white/76 to-white/94" />
-        </div>
+      {/* 1. HERO EDITORIAL — Escritorio (lg+): lado a lado. Celular/Tablet (< lg): Banner fotográfico full-bleed con degradado Marino PUCV + párrafo limpio debajo */}
+      <section className="border-b border-[#E0E3E8] bg-white overflow-hidden">
+        {/* === VISTA MÓVIL / TABLET (< lg) === */}
+        <div className="lg:hidden">
+          <div className="relative min-h-[390px] sm:min-h-[430px] flex flex-col justify-end overflow-hidden bg-[#071A33]">
+            <img
+              src={db.siteSettings.heroImageUrl}
+              alt="Campus Sausalito, Pontificia Universidad Católica de Valparaíso"
+              className="absolute inset-0 w-full h-full object-cover object-center hero-mobile-kenburns"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-b from-[#071A33]/40 via-[#071A33]/58 to-[#071A33]/92"
+            />
 
-        <div className="codoc-container relative z-10 py-9 sm:py-12 lg:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 xl:gap-12 items-stretch">
-            <div className="lg:col-span-6 flex flex-col justify-between">
-              <div>
-                <h1 className="text-[clamp(2.15rem,3.6vw,3.25rem)] font-bold leading-[1.09] text-[#0A2647] tracking-[-0.025em] mb-5">
-                  {db.siteSettings.heroTitle}
-                </h1>
+            <div className="codoc-container relative z-10 py-8 sm:py-10">
+              <h1 className="text-[clamp(1.95rem,7vw,2.75rem)] font-bold leading-[1.08] text-white tracking-[-0.02em] mb-5 drop-shadow-[0_2px_14px_rgba(7,26,51,0.45)]">
+                {db.siteSettings.heroTitle}
+              </h1>
 
-                <p className="text-[1.03rem] sm:text-[1.06rem] leading-[1.72] text-[#273445] lg:text-[#334155] mb-8 max-w-[66ch]">
-                  {db.siteSettings.aboutParagraph}
-                </p>
-              </div>
-
-              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 pt-1">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
                 <button
                   type="button"
                   onClick={scrollToKwic}
-                  className="btn-editorial btn-editorial-teal justify-center min-h-[48px] lg:min-h-0 text-[0.95rem] lg:text-sm"
+                  className="btn-editorial btn-editorial-teal justify-center min-h-[48px] text-[0.95rem] border border-white/15 shadow-[0_8px_22px_rgba(7,26,51,0.35)]"
                 >
                   <Database className="w-4 h-4" aria-hidden="true" />
                   Explorar Corpus y KWIC
@@ -77,19 +68,58 @@ export const HomePage: React.FC = () => {
                 </button>
                 <Link
                   to="/publicaciones"
-                  className="btn-editorial btn-editorial-outline bg-white/90 lg:bg-white backdrop-blur-[2px] lg:backdrop-blur-none justify-center min-h-[48px] lg:min-h-0 text-[0.95rem] lg:text-sm tabular-nums"
+                  className="btn-editorial justify-center min-h-[48px] text-[0.95rem] tabular-nums bg-white/14 hover:bg-white/22 text-white border border-white/40 backdrop-blur-sm"
                 >
                   <BookOpen className="w-4 h-4" aria-hidden="true" />
                   Publicaciones y Tesis ({db.publications.length})
                 </Link>
               </div>
 
-              <p className="lg:hidden mt-5 text-[0.72rem] font-semibold uppercase tracking-[0.09em] text-[#4B5768]/90">
+              <p className="mt-4 text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-[#CBD5E1]">
                 Campus Sausalito · Viña del Mar · ILCL · PUCV
               </p>
             </div>
+          </div>
 
-            <div className="hidden lg:flex lg:col-span-6">
+          <div className="codoc-container py-7 sm:py-8">
+            <p className="text-[1.02rem] sm:text-[1.05rem] leading-[1.72] text-[#273445] max-w-[66ch]">
+              {db.siteSettings.aboutParagraph}
+            </p>
+          </div>
+        </div>
+
+        {/* === VISTA ESCRITORIO (lg+) — Intacta lado a lado === */}
+        <div className="hidden lg:block codoc-container py-16">
+          <div className="grid grid-cols-12 gap-10 xl:gap-12 items-stretch">
+            <div className="col-span-6 flex flex-col justify-between">
+              <div>
+                <h1 className="text-[clamp(2.15rem,3.6vw,3.25rem)] font-bold leading-[1.09] text-[#0A2647] tracking-[-0.025em] mb-5">
+                  {db.siteSettings.heroTitle}
+                </h1>
+
+                <p className="text-[1.06rem] leading-[1.72] text-[#334155] mb-8 max-w-[66ch]">
+                  {db.siteSettings.aboutParagraph}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3.5 pt-1">
+                <button
+                  type="button"
+                  onClick={scrollToKwic}
+                  className="btn-editorial btn-editorial-teal justify-center"
+                >
+                  <Database className="w-4 h-4" aria-hidden="true" />
+                  Explorar Corpus y KWIC
+                  <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
+                </button>
+                <Link to="/publicaciones" className="btn-editorial btn-editorial-outline justify-center tabular-nums">
+                  <BookOpen className="w-4 h-4" aria-hidden="true" />
+                  Publicaciones y Tesis ({db.publications.length})
+                </Link>
+              </div>
+            </div>
+
+            <div className="col-span-6 flex">
               <EditorialImageStage
                 src={db.siteSettings.heroImageUrl}
                 alt="Campus Sausalito, Pontificia Universidad Católica de Valparaíso"

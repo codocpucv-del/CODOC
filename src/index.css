@@ -340,7 +340,7 @@
   }
 }
 
-/* Hero móvil atmosférico estilo React Bits (Aurora + Ken Burns sutil) */
+/* Hero móvil editorial: Ken Burns sutil sobre fotografía full-bleed */
 @keyframes codocMobileKenBurns {
   0% {
     transform: scale(1.02) translate3d(0%, 0%, 0);
@@ -353,32 +353,13 @@
   }
 }
 
-@keyframes codocAuroraShift {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
 .hero-mobile-kenburns {
   animation: codocMobileKenBurns 22s ease-in-out infinite;
   will-change: transform;
 }
 
-.hero-mobile-aurora {
-  background:
-    radial-gradient(65% 55% at 15% 20%, rgba(11, 96, 121, 0.14), transparent 68%),
-    radial-gradient(55% 50% at 88% 35%, rgba(0, 110, 182, 0.12), transparent 70%),
-    radial-gradient(60% 45% at 50% 90%, rgba(168, 25, 22, 0.06), transparent 70%);
-  background-size: 160% 160%;
-  animation: codocAuroraShift 16s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .hero-mobile-kenburns,
-  .hero-mobile-aurora {
+  .hero-mobile-kenburns {
     animation: none !important;
     transform: none !important;
   }
