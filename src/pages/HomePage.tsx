@@ -40,7 +40,7 @@ export const HomePage: React.FC = () => {
       <section className="border-b border-[#E0E3E8] bg-white overflow-hidden">
         {/* === VISTA MÓVIL / TABLET (< lg) === */}
         <div className="lg:hidden">
-          <div className="relative min-h-[390px] sm:min-h-[430px] flex flex-col justify-end overflow-hidden bg-[#071A33]">
+          <div className="relative min-h-[300px] sm:min-h-[360px] flex flex-col justify-end overflow-hidden bg-[#071A33]">
             <img
               src={db.siteSettings.heroImageUrl}
               alt="Campus Sausalito, Pontificia Universidad Católica de Valparaíso"
@@ -48,43 +48,42 @@ export const HomePage: React.FC = () => {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-b from-[#071A33]/40 via-[#071A33]/58 to-[#071A33]/92"
+              className="absolute inset-0 bg-gradient-to-b from-[#071A33]/35 via-[#071A33]/52 to-[#071A33]/90"
             />
 
-            <div className="codoc-container relative z-10 py-8 sm:py-10">
-              <h1 className="text-[clamp(1.95rem,7vw,2.75rem)] font-bold leading-[1.08] text-white tracking-[-0.02em] mb-5 drop-shadow-[0_2px_14px_rgba(7,26,51,0.45)]">
+            <div className="codoc-container relative z-10 py-7 sm:py-9">
+              <h1 className="text-[clamp(1.95rem,7vw,2.75rem)] font-bold leading-[1.08] text-white tracking-[-0.02em] drop-shadow-[0_2px_14px_rgba(7,26,51,0.45)]">
                 {db.siteSettings.heroTitle}
               </h1>
-
-              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
-                <button
-                  type="button"
-                  onClick={scrollToKwic}
-                  className="btn-editorial btn-editorial-teal justify-center min-h-[48px] text-[0.95rem] border border-white/15 shadow-[0_8px_22px_rgba(7,26,51,0.35)]"
-                >
-                  <Database className="w-4 h-4" aria-hidden="true" />
-                  Explorar Corpus y KWIC
-                  <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
-                </button>
-                <Link
-                  to="/publicaciones"
-                  className="btn-editorial justify-center min-h-[48px] text-[0.95rem] tabular-nums bg-white/14 hover:bg-white/22 text-white border border-white/40 backdrop-blur-sm"
-                >
-                  <BookOpen className="w-4 h-4" aria-hidden="true" />
-                  Publicaciones y Tesis ({db.publications.length})
-                </Link>
-              </div>
-
-              <p className="mt-4 text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-[#CBD5E1]">
+              <p className="mt-3 text-[0.72rem] font-semibold uppercase tracking-[0.1em] text-[#CBD5E1]">
                 Campus Sausalito · Viña del Mar · ILCL · PUCV
               </p>
             </div>
           </div>
 
           <div className="codoc-container py-7 sm:py-8">
-            <p className="text-[1.02rem] sm:text-[1.05rem] leading-[1.72] text-[#273445] max-w-[66ch]">
+            <p className="text-[1.02rem] sm:text-[1.05rem] leading-[1.72] text-[#273445] max-w-[66ch] mb-6">
               {db.siteSettings.aboutParagraph}
             </p>
+
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+              <button
+                type="button"
+                onClick={scrollToKwic}
+                className="btn-editorial btn-editorial-teal justify-center min-h-[48px] text-[0.95rem]"
+              >
+                <Database className="w-4 h-4" aria-hidden="true" />
+                Explorar Corpus y KWIC
+                <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
+              </button>
+              <Link
+                to="/publicaciones"
+                className="btn-editorial btn-editorial-outline bg-white justify-center min-h-[48px] text-[0.95rem] tabular-nums"
+              >
+                <BookOpen className="w-4 h-4" aria-hidden="true" />
+                Publicaciones y Tesis ({db.publications.length})
+              </Link>
+            </div>
           </div>
         </div>
 
