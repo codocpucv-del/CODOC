@@ -114,6 +114,8 @@ export async function fetchAllFromSupabase(
       scholarUrl: m.scholar_url || undefined,
       researchgateUrl: m.researchgate_url || undefined,
       academiaUrl: m.academia_url || undefined,
+      linkedinUrl: m.linkedin_url || undefined,
+      websiteUrl: m.website_url || undefined,
       displayOrder: m.display_order ?? 0,
       isActive: m.is_active ?? true,
     }));
@@ -305,6 +307,8 @@ export async function syncTeamMember(m: TeamMember): Promise<string> {
     scholar_url: m.scholarUrl ?? null,
     researchgate_url: m.researchgateUrl ?? null,
     academia_url: m.academiaUrl ?? null,
+    linkedin_url: m.linkedinUrl ?? null,
+    website_url: m.websiteUrl ?? null,
     display_order: m.displayOrder,
     is_active: m.isActive ?? true,
     updated_at: new Date().toISOString(),

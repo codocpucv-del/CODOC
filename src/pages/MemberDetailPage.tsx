@@ -119,10 +119,33 @@ export const MemberDetailPage: React.FC = () => {
                         Academia.edu <ExternalLink className="w-3 h-3" />
                       </a>
                     )}
+                    {sanitizeHref(member.linkedinUrl) && (
+                      <a
+                        href={sanitizeHref(member.linkedinUrl)!}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-3 py-2 lg:py-1 min-h-[38px] lg:min-h-0 text-xs font-semibold bg-white border border-[#E0E3E8] rounded-full text-[#0A2647] hover:border-[#006EB6] hover:text-[#006EB6]"
+                      >
+                        LinkedIn <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                    {sanitizeHref(member.websiteUrl) && (
+                      <a
+                        href={sanitizeHref(member.websiteUrl)!}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-3 py-2 lg:py-1 min-h-[38px] lg:min-h-0 text-xs font-semibold bg-white border border-[#E0E3E8] rounded-full text-[#0A2647] hover:border-[#006EB6] hover:text-[#006EB6]"
+                      >
+                        {member.websiteUrl!.replace(/^https?:\/\//i, '').replace(/\/$/, '')}{' '}
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
                     {!sanitizeHref(member.orcidUrl) &&
                       !sanitizeHref(member.scholarUrl) &&
                       !sanitizeHref(member.researchgateUrl) &&
-                      !sanitizeHref(member.academiaUrl) && (
+                      !sanitizeHref(member.academiaUrl) &&
+                      !sanitizeHref(member.linkedinUrl) &&
+                      !sanitizeHref(member.websiteUrl) && (
                         <span className="text-xs text-[#4B5768]">
                           Afiliación oficial: ILCL · PUCV.
                         </span>

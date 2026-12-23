@@ -24,9 +24,9 @@ export const TEAM_ROLE_GROUPS: RoleGroupMeta[] = [
   },
   {
     id: 'investigadores',
-    label: 'Investigadores Asociados y Colaboradores',
+    label: 'Investigadores Asociados',
     shortLabel: 'Investigadores',
-    description: 'Académicos e investigadores colaboradores en estudios del discurso digital.',
+    description: 'Académicos e investigadores asociados en estudios del discurso digital.',
     defaultRoleTitle: 'Investigador/a Asociado/a',
     badgeClass: 'bg-[#F8F3ED] text-[#634C34]',
     accentBarClass: 'bg-[#B4926B]',
@@ -62,6 +62,16 @@ export const TEAM_ROLE_GROUPS: RoleGroupMeta[] = [
     accentBarClass: 'bg-[#4B5768]',
     ruleClass: 'border-t-[#4B5768]',
   },
+  {
+    id: 'colaboradores',
+    label: 'Colaboradores',
+    shortLabel: 'Colaboradores',
+    description: 'Especialistas y colaboradores externos en desarrollo tecnológico y apoyo al grupo CODOC.',
+    defaultRoleTitle: 'Colaborador/a',
+    badgeClass: 'bg-[#F3F4F6] text-[#1F2937]',
+    accentBarClass: 'bg-[#1F5B8E]',
+    ruleClass: 'border-t-[#1F5B8E]',
+  },
 ];
 
 const GROUP_MAP: Record<TeamRoleGroup, RoleGroupMeta> = TEAM_ROLE_GROUPS.reduce(
@@ -90,6 +100,9 @@ export function resolveMemberRoleGroup(
   }
   if (/ayudante|asistente|practicante|pasante|estudiantil/.test(role)) {
     return 'ayudantes';
+  }
+  if (/colaborador|desarrollador|ingenier|full\s*stack/.test(role)) {
+    return 'colaboradores';
   }
   return 'investigadores';
 }

@@ -27,7 +27,8 @@ export type TeamRoleGroup =
   | 'investigadores'
   | 'tecnico'
   | 'tesistas'
-  | 'ayudantes';
+  | 'ayudantes'
+  | 'colaboradores';
 
 export interface TeamMember {
   id: string;
@@ -47,6 +48,8 @@ export interface TeamMember {
   scholarUrl?: string;
   researchgateUrl?: string;
   academiaUrl?: string;
+  linkedinUrl?: string;
+  websiteUrl?: string;
   displayOrder: number;
   isActive?: boolean;
 }

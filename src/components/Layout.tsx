@@ -99,9 +99,9 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             <img
               src="./assets/codoc_logo.svg"
               alt="Logo CODOC"
-              width={186}
-              height={60}
-              className={`h-14 sm:h-[60px] w-auto origin-left transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] ${
+              width={214}
+              height={68}
+              className={`h-[62px] sm:h-[68px] w-auto origin-left transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] ${
                 scrolled ? 'scale-[0.86]' : 'scale-100'
               }`}
             />
@@ -175,12 +175,12 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
-            className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2.5 min-h-[40px] text-sm font-semibold text-[#0A2647] bg-[#F5F4EF] border border-[#E0E3E8] rounded-[3px] cursor-pointer"
+            className="lg:hidden inline-flex items-center gap-2.5 px-4 py-3 min-h-[46px] text-[0.95rem] font-semibold text-[#0A2647] bg-[#F5F4EF] border border-[#E0E3E8] rounded-lg cursor-pointer"
           >
             {mobileOpen ? (
-              <X className="w-4 h-4" aria-hidden="true" />
+              <X className="w-5 h-5" aria-hidden="true" />
             ) : (
-              <Menu className="w-4 h-4" aria-hidden="true" />
+              <Menu className="w-5 h-5" aria-hidden="true" />
             )}
             Menú
           </motion.button>

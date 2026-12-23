@@ -179,6 +179,30 @@ export const SEED_DATA: CodocDatabase = {
       "researchgateUrl": "https://www.researchgate.net/profile/Maximiliano-Cordovez-Fernandez",
       "displayOrder": 5,
       "isActive": true
+    },
+    {
+      "id": "mem-bruno",
+      "slug": "bruno-munoz",
+      "fullName": "Bruno Muñoz Inostroza",
+      "roleTitle": "Ingeniero en Informática · Desarrollador Full Stack",
+      "roleGroup": "colaboradores",
+      "academicDegree": "Ingeniero en Informática",
+      "bioThirdPerson": "Ingeniero en Informática con formación en gestión de proyectos y arquitectura de software. Especializado en back-end con Python (Django) y con experiencia práctica como desarrollador Full Stack en Node.js, Angular, Ionic y React para aplicaciones web y móviles. Cuenta con experiencia en el ciclo completo de vida del software, despliegue en AWS, gestión bajo metodologías ágiles (SCRUM) y Azure DevOps, e integración de herramientas de Inteligencia Artificial para optimizar el desarrollo.",
+      "personalLines": [
+        "Arquitectura de software",
+        "Desarrollo Full Stack",
+        "Inteligencia artificial aplicada",
+        "Plataforma web CODOC"
+      ],
+      "photoUrl": null,
+      "photoPosition": "center 20%",
+      "monogram": "BM",
+      "institutionalEmail": "bruno.munozinostroza@gmail.com",
+      "showEmail": true,
+      "linkedinUrl": "https://www.linkedin.com/in/bruno-mu%C3%B1oz-4a8190357/",
+      "websiteUrl": "https://qymera.cl",
+      "displayOrder": 6,
+      "isActive": true
     }
   ],
   "projects": [
