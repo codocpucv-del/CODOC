@@ -36,9 +36,23 @@ export const HomePage: React.FC = () => {
 
   return (
     <>
-      {/* 1. HERO EDITORIAL LADO A LADO — Misma altura entre texto y Campus Sausalito */}
-      <section className="border-b border-[#E0E3E8] bg-white overflow-hidden">
-        <div className="codoc-container py-8 sm:py-11 lg:py-16">
+      {/* 1. HERO EDITORIAL — En escritorio: lado a lado. En celular: fondo atmosférico estilo Aurora + Campus Sausalito tras el texto */}
+      <section className="relative border-b border-[#E0E3E8] bg-white overflow-hidden">
+        {/* Backdrop atmosférico exclusivo para celular/tablet (< lg) */}
+        <div
+          aria-hidden="true"
+          className="lg:hidden absolute inset-0 pointer-events-none select-none overflow-hidden"
+        >
+          <img
+            src={db.siteSettings.heroImageUrl}
+            alt=""
+            className="w-full h-full object-cover object-center opacity-[0.26] hero-mobile-kenburns"
+          />
+          <div className="absolute inset-0 hero-mobile-aurora" />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/88 via-white/76 to-white/94" />
+        </div>
+
+        <div className="codoc-container relative z-10 py-9 sm:py-12 lg:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 xl:gap-12 items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-between">
               <div>
@@ -46,7 +60,7 @@ export const HomePage: React.FC = () => {
                   {db.siteSettings.heroTitle}
                 </h1>
 
-                <p className="text-[1.03rem] sm:text-[1.06rem] leading-[1.72] text-[#334155] mb-8 max-w-[66ch]">
+                <p className="text-[1.03rem] sm:text-[1.06rem] leading-[1.72] text-[#273445] lg:text-[#334155] mb-8 max-w-[66ch]">
                   {db.siteSettings.aboutParagraph}
                 </p>
               </div>
@@ -55,20 +69,27 @@ export const HomePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={scrollToKwic}
-                  className="btn-editorial btn-editorial-teal justify-center"
+                  className="btn-editorial btn-editorial-teal justify-center min-h-[48px] lg:min-h-0 text-[0.95rem] lg:text-sm"
                 >
                   <Database className="w-4 h-4" aria-hidden="true" />
                   Explorar Corpus y KWIC
                   <ArrowRight className="w-4 h-4 arrow-nudge" aria-hidden="true" />
                 </button>
-                <Link to="/publicaciones" className="btn-editorial btn-editorial-outline justify-center tabular-nums">
+                <Link
+                  to="/publicaciones"
+                  className="btn-editorial btn-editorial-outline bg-white/90 lg:bg-white backdrop-blur-[2px] lg:backdrop-blur-none justify-center min-h-[48px] lg:min-h-0 text-[0.95rem] lg:text-sm tabular-nums"
+                >
                   <BookOpen className="w-4 h-4" aria-hidden="true" />
                   Publicaciones y Tesis ({db.publications.length})
                 </Link>
               </div>
+
+              <p className="lg:hidden mt-5 text-[0.72rem] font-semibold uppercase tracking-[0.09em] text-[#4B5768]/90">
+                Campus Sausalito · Viña del Mar · ILCL · PUCV
+              </p>
             </div>
 
-            <div className="lg:col-span-6 flex">
+            <div className="hidden lg:flex lg:col-span-6">
               <EditorialImageStage
                 src={db.siteSettings.heroImageUrl}
                 alt="Campus Sausalito, Pontificia Universidad Católica de Valparaíso"

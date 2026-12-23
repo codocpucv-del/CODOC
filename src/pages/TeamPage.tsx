@@ -172,15 +172,15 @@ export const TeamPage: React.FC = () => {
                       >
                         <Link
                           to={`/equipo/${member.slug}`}
-                          className={`group grid grid-cols-[138px_1fr] ${
+                          className={`group flex flex-col sm:grid ${
                             isSingle
                               ? 'sm:grid-cols-[196px_1fr]'
                               : 'sm:grid-cols-[164px_1fr]'
                           } bg-white border border-[#E0E3E8] rounded-2xl overflow-hidden h-full shadow-[0_2px_12px_rgba(10,38,71,0.04)] transition-[transform,border-color,box-shadow] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-[#006EB6]/60 hover:shadow-[0_14px_30px_rgba(10,38,71,0.09)]`}
                         >
-                          {/* Retrato con marco editorial suavizado (más protagonismo en celular) */}
-                          <div className="p-2.5 sm:p-3 flex">
-                            <div className="w-full min-h-[168px] sm:min-h-[192px] bg-[#0A2647] rounded-xl overflow-hidden relative flex items-center justify-center">
+                          {/* Retrato amplio en celular (aspect 4/3 sin alargar) y lateral en tablet/PC */}
+                          <div className="p-3 pb-0 sm:p-3 flex">
+                            <div className="w-full aspect-[4/3] sm:aspect-auto sm:min-h-[192px] bg-[#0A2647] rounded-xl overflow-hidden relative flex items-center justify-center">
                               {member.photoUrl ? (
                                 <img
                                   src={member.photoUrl}
@@ -193,13 +193,13 @@ export const TeamPage: React.FC = () => {
                                 <div className="w-full h-full bg-gradient-to-br from-[#0A2647] to-[#0B6079] relative flex flex-col items-center justify-center p-4">
                                   <div
                                     aria-hidden="true"
-                                    className="w-16 h-16 sm:w-14 sm:h-14 rounded-full bg-white/12 border border-white/25 flex items-center justify-center"
+                                    className="w-20 h-20 sm:w-14 sm:h-14 rounded-full bg-white/12 border border-white/25 flex items-center justify-center"
                                   >
-                                    <span className="text-2xl sm:text-xl font-bold tracking-[0.06em] text-white">
+                                    <span className="text-3xl sm:text-xl font-bold tracking-[0.06em] text-white">
                                       {member.monogram}
                                     </span>
                                   </div>
-                                  <span className="text-[0.68rem] uppercase tracking-[0.12em] text-[#BAE6FD] mt-2 font-semibold">
+                                  <span className="text-xs sm:text-[0.68rem] uppercase tracking-[0.12em] text-[#BAE6FD] mt-2.5 sm:mt-2 font-semibold">
                                     {meta.id === 'colaboradores' ? 'CODOC' : 'ILCL · PUCV'}
                                   </span>
                                 </div>
@@ -208,14 +208,14 @@ export const TeamPage: React.FC = () => {
                           </div>
 
                           {/* Ficha de datos: en celular solo nombre, cargo y botón grande Ver perfil */}
-                          <div className="py-4 pr-4 pl-2 sm:py-5 sm:pr-5 sm:pl-2 flex flex-col justify-between gap-3 min-w-0">
+                          <div className="p-4 sm:py-5 sm:pr-5 sm:pl-2 flex flex-col justify-between gap-3.5 sm:gap-3 min-w-0 flex-1">
                             <div>
-                              <h3 className="text-[1.05rem] sm:text-base font-bold text-[#0A2647] leading-snug group-hover:text-[#006EB6] transition-colors">
+                              <h3 className="text-lg sm:text-base font-bold text-[#0A2647] leading-snug group-hover:text-[#006EB6] transition-colors">
                                 {member.fullName}
                               </h3>
                               <div className="flex flex-wrap items-center gap-2 mt-2 sm:mt-1.5">
                                 <span
-                                  className={`inline-block px-3 sm:px-2.5 py-1 sm:py-0.5 text-[0.76rem] sm:text-[0.72rem] font-semibold rounded-full ${meta.badgeClass}`}
+                                  className={`inline-block px-3 sm:px-2.5 py-1 sm:py-0.5 text-xs sm:text-[0.72rem] font-semibold rounded-full ${meta.badgeClass}`}
                                 >
                                   {member.roleTitle}
                                 </span>
@@ -241,12 +241,12 @@ export const TeamPage: React.FC = () => {
                               )}
                             </div>
 
-                            <div className="pt-2 sm:pt-2.5 sm:border-t sm:border-[#E0E3E8] flex items-center sm:justify-between gap-2 text-xs font-semibold">
+                            <div className="pt-1 sm:pt-2.5 sm:border-t sm:border-[#E0E3E8] flex items-center sm:justify-between gap-2 text-xs font-semibold">
                               <span className="hidden sm:inline text-[#4B5768] tabular-nums">
                                 {pubCount}{' '}
                                 {pubCount === 1 ? 'publicación' : 'publicaciones'}
                               </span>
-                              <span className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-4 py-2.5 min-h-[42px] sm:p-0 sm:min-h-0 rounded-full bg-[#0A2647] text-white sm:bg-transparent sm:text-[#006EB6] text-sm sm:text-xs font-semibold transition-colors group-hover:bg-[#0B6079] sm:group-hover:bg-transparent">
+                              <span className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 min-h-[46px] sm:p-0 sm:min-h-0 rounded-full bg-[#0A2647] text-white sm:bg-transparent sm:text-[#006EB6] text-[0.95rem] sm:text-xs font-semibold transition-colors group-hover:bg-[#0B6079] sm:group-hover:bg-transparent">
                                 Ver perfil
                                 <ArrowRight
                                   className="w-4 h-4 sm:w-3.5 sm:h-3.5 transition-transform group-hover:translate-x-1"
